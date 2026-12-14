@@ -29,7 +29,11 @@ function BookingForm() {
         fetch('/', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams(formData).toString(),
+            body: new URLSearchParams({
+                'form-name': 'bookForm',
+                'bot-field': '',
+                ...formData,
+            }).toString(),
         })
             .then(() => alert('Success'))
             .catch(error => alert(error))
@@ -42,12 +46,19 @@ function BookingForm() {
 
             <form
                 method='POST'
+                action='/'
                 data-netlify='true'
                 netlify-honeypot='bot-field'
                 name='bookForm'
                 onSubmit={onSubmit}
             >
                 <input type='hidden' name='form-name' value='bookForm' />
+                <p hidden>
+                    <label>
+                        Do not fill this out if you are human:
+                        <input name='bot-field' />
+                    </label>
+                </p>
                 <div className='wrapper '>
                     <label htmlFor='Name'>Name</label>
                     <input

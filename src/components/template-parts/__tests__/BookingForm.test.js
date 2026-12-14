@@ -40,6 +40,11 @@ describe('BookingForm', () => {
         expect(submit).toBeDisabled()
         expect(submit).toHaveValue('Submitting...')
 
+        const [, options] = global.fetch.mock.calls[0]
+        const body = new URLSearchParams(options.body)
+        expect(body.get('form-name')).toBe('bookForm')
+        expect(body.get('bot-field')).toBe('')
+
         await act(async () => {
             resolveFetch()
         })

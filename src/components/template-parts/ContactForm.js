@@ -18,10 +18,18 @@ function ContactForm() {
                 <h1 className='heading'>Get in Touch</h1>
                 <form
                     method='post'
+                    action='/'
                     netlify-honeypot='bot-field'
                     data-netlify='true'
                     name='contactForm'
                 >
+                    <input type='hidden' name='form-name' value='contactForm' />
+                    <p hidden>
+                        <label>
+                            Do not fill this out if you are human:
+                            <input name='bot-field' />
+                        </label>
+                    </p>
                     <div className='wrapper '>
                         <label htmlFor='Name'>Name</label>
                         <input
@@ -57,7 +65,7 @@ function ContactForm() {
 
                     <div className='wrapper'>
                         <label htmlFor='mesage'>Message</label>
-                        <textarea></textarea>
+                        <textarea name='message'></textarea>
                     </div>
 
                     <input
