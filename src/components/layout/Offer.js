@@ -40,7 +40,7 @@ function Offer() {
                     <div className='wrapper'>
                         <h3 className='title'>{title}</h3>
                         <h2 className='heading'>{heading}</h2>
-                        <Link to='/blog'>
+                        <Link to='/blogs'>
                             <button className='button'>Read More</button>
                         </Link>
                     </div>
