@@ -1,52 +1,46 @@
 import React from 'react'
-import {useStaticQuery,  graphql} from 'gatsby';
+import { useStaticQuery, graphql } from 'gatsby'
 
-import Slider from 'react-slick';
-import 'slick-carousel/slick/slick.css';
-import 'slick-carousel/slick/slick-theme.css';
-import {GatsbyImage} from 'gatsby-plugin-image'
-
-
-
+import Slider from 'react-slick'
+import 'slick-carousel/slick/slick.css'
+import 'slick-carousel/slick/slick-theme.css'
+import { GatsbyImage } from 'gatsby-plugin-image'
 
 const Testimonials = () => {
-
-
     const data = useStaticQuery(graphql`
-                query TestimonialQuery {
-                allContentfulSection(filter: {page: {eq: "about"}, slug: {eq: "testimonial"}}) {
-                    edges {
+        query TestimonialQuery {
+            allContentfulSection(
+                filter: { page: { eq: "about" }, slug: { eq: "testimonial" } }
+            ) {
+                edges {
                     node {
                         slug
                         title
                         heading
                     }
-                    }
                 }
-            
-                  allContentfulTestimonial {
-                    edges {
-                      node {
+            }
+
+            allContentfulTestimonial {
+                edges {
+                    node {
                         id
                         avatar {
-                          gatsbyImageData
+                            gatsbyImageData
                         }
                         name
                         testimonial {
                             testimonial
                         }
                         jobTitle
-                      }
                     }
-                  }
+                }
+            }
+        }
+    `)
 
-                }`)
-
-
-
-    const {title, heading} = data.allContentfulSection.edges[0].node;
-    const testimonials = data.allContentfulTestimonial.edges;
-
+    const { title, heading } = data.allContentfulSection.edges[0].node
+    const testimonials = data.allContentfulTestimonial.edges
 
     const settings = {
         swipeToSlide: true,
@@ -59,30 +53,31 @@ const Testimonials = () => {
         slidesToScroll: 1,
         initialSlide: 0,
         arrows: false,
-        autoplay: false
-      };
+        autoplay: false,
+    }
 
-
-      const testimonials_Slides = testimonials.map(
-        (item) => {
-            const {id, avatar, name, jobTitle, testimonial } = item.node
-          return (
+    const testimonials_Slides = testimonials.map(item => {
+        const { id, avatar, name, jobTitle, testimonial } = item.node
+        return (
             <div key={id}>
-              <div className='grid-2'>
-                  <div className="wrap">
-                    <GatsbyImage image={avatar.gatsbyImageData} width={100} alt={name} />
+                <div className='grid-2'>
+                    <div className='wrap'>
+                        <GatsbyImage
+                            image={avatar.gatsbyImageData}
+                            width={100}
+                            alt={name}
+                        />
+                    </div>
+                    <div className='car-info'>
+                        <p>{testimonial.testimonial}</p>
+                        <h2 className='title'>
+                            {name}, <span className='position'>{jobTitle}</span>
+                        </h2>
+                    </div>
                 </div>
-                <div className='car-info'>
-                  <p>{testimonial.testimonial}</p>
-                  <h2 className='title'>
-                    {name}, <span className='position'>{jobTitle}</span>
-                  </h2>
-                </div>
-              </div>
             </div>
-          );
-        }
-      );
+        )
+    })
 
     return (
         <section id='testimonials'>

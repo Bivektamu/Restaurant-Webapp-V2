@@ -1,14 +1,13 @@
 import React from 'react'
-import {useStaticQuery,  graphql} from 'gatsby';
-import Card from '../layout/Card';
-
-
+import { useStaticQuery, graphql } from 'gatsby'
+import Card from '../layout/Card'
 
 function RecentBlog() {
-
     const data = useStaticQuery(graphql`
         query RecentNews {
-            allContentfulSection(filter: {page: {eq: "Home"}, slug: {eq: "recent-news"}}) {
+            allContentfulSection(
+                filter: { page: { eq: "Home" }, slug: { eq: "recent-news" } }
+            ) {
                 edges {
                     node {
                         slug
@@ -29,26 +28,23 @@ function RecentBlog() {
                         content {
                             raw
                             references {
-                                    ... on ContentfulAsset {
-                                        __typename
-                                        contentful_id
-                                        gatsbyImageData
-                                    }
-                                
+                                ... on ContentfulAsset {
+                                    __typename
+                                    contentful_id
+                                    gatsbyImageData
+                                }
                             }
                         }
-                        
                     }
                 }
             }
         }
-
     `)
 
     // console.log(data);
 
     const recent = data.allContentfulPost.edges
-    const {title, heading, slug} = data.allContentfulSection.edges[0].node
+    const { title, heading, slug } = data.allContentfulSection.edges[0].node
 
     return (
         <section id='blog'>

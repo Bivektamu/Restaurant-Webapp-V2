@@ -1,9 +1,9 @@
-const path = require('path');
+const path = require('path')
 
-exports.createPages = ({ graphql, actions: {createPage} }) => {
+exports.createPages = ({ graphql, actions: { createPage } }) => {
     return graphql(`
         {
-            blogs:allContentfulPost {
+            blogs: allContentfulPost {
                 edges {
                     node {
                         slug
@@ -11,12 +11,11 @@ exports.createPages = ({ graphql, actions: {createPage} }) => {
                         content {
                             raw
                             references {
-                                    ... on ContentfulAsset {
-                                        __typename
-                                        contentful_id
-                                        gatsbyImageData
-                                    }
-                                
+                                ... on ContentfulAsset {
+                                    __typename
+                                    contentful_id
+                                    gatsbyImageData
+                                }
                             }
                         }
                         featuredImage {
@@ -26,17 +25,17 @@ exports.createPages = ({ graphql, actions: {createPage} }) => {
                 }
             }
         }
-    `).then((result) => {
-        result.data.blogs.edges.forEach( ({node}) => {
+    `).then(result => {
+        result.data.blogs.edges.forEach(({ node }) => {
             createPage({
                 path: `/blogs/${node.slug}`,
-                component: path.resolve(`./src/components/template-parts/Blog.js`),
+                component: path.resolve(
+                    `./src/components/template-parts/Blog.js`
+                ),
                 context: {
                     slug: node.slug,
-                
-                }
+                },
             })
         })
     })
-
 }

@@ -1,36 +1,34 @@
-import * as React from "react"
-import { graphql } from "gatsby"
+import * as React from 'react'
+import { graphql } from 'gatsby'
 // import { StaticImage } from "gatsby-plugin-image"
 
-import Layout from "../components/layout"
+import Layout from '../components/layout'
 // import SEO from "../components/seo"
 
-import Reservation from '../components/layout/Reservation';
-import Hero from '../components/template-parts/Hero';
-import Card from '../components/layout/Card';
+import Reservation from '../components/layout/Reservation'
+import Hero from '../components/template-parts/Hero'
+import Card from '../components/layout/Card'
 
-const Blogs= ({data: {blogs} }) => {
-  
-  return (
-
-    <Layout>
-      <Hero slug="page-blogs" />
-      <section id='blog'>
-            <h2 className='heading'>Recent Blogs</h2>
-            <Card slug='recent-news' items={blogs.edges} />
-        </section>
-      <Reservation />
-    </Layout> 
-)
-  }
+const Blogs = ({ data: { blogs } }) => {
+    return (
+        <Layout>
+            <Hero slug='page-blogs' />
+            <section id='blog'>
+                <h2 className='heading'>Recent Blogs</h2>
+                <Card slug='recent-news' items={blogs.edges} />
+            </section>
+            <Reservation />
+        </Layout>
+    )
+}
 export default Blogs
 
 export const query = graphql`
     query {
         blogs: allContentfulPost {
-              edges {
+            edges {
                 node {
-                  slug
+                    slug
                     id
                     title
                     content {
@@ -39,7 +37,7 @@ export const query = graphql`
                     featuredImage {
                         gatsbyImageData
                     }
-                  }
+                }
             }
         }
     }

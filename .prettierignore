@@ -2,3 +2,8 @@
 package.json
 package-lock.json
 public
+coverage
+
+# Local working notes (not part of the site)
+AUDIT_ROADMAP.md
+briefs/

@@ -11,15 +11,15 @@ Live Demo: https://restaurantapp.netlify.app/
 
 ## 🚀 Features
 
-- Modern, clean, and elegant design
-- Fully responsive layout for desktop and mobile
-- Hero section with carousel across all pages
-- Showcase popular dishes and special offers
-- Reservation and contact forms (frontend only)
-- Blog integration with individual blog pages
-- Team and testimonial sections to build credibility
-- Easy to customize for branding purposes
-- Fast and SEO-friendly (built with Gatsby)
+-   Modern, clean, and elegant design
+-   Fully responsive layout for desktop and mobile
+-   Hero section with carousel across all pages
+-   Showcase popular dishes and special offers
+-   Reservation and contact forms (frontend only)
+-   Blog integration with individual blog pages
+-   Team and testimonial sections to build credibility
+-   Easy to customize for branding purposes
+-   Fast and SEO-friendly (built with Gatsby)
 
 ---
 
@@ -36,10 +36,11 @@ Live Demo: https://restaurantapp.netlify.app/
 
 ## 🛠️ Built With
 
-- **Frontend**: React, Gatsby, HTML, JavaScript, SASS
-- **CMS / Data**: Contentful, GraphQL
-- **Styling & Layout**: SASS, modern responsive design principles
-- **Deployment**: Netlify
+-   **Frontend**: React, Gatsby, HTML, JavaScript, SASS
+-   **CMS / Data**: Contentful, GraphQL
+-   **Styling & Layout**: SASS, modern responsive design principles
+-   **Deployment**: Netlify
+
 ## App Info
 
 ---
@@ -48,20 +49,44 @@ Live Demo: https://restaurantapp.netlify.app/
 
 Clone the repo and run locally:
 
-
 # Clone the repository
+
 git clone https://github.com/<your-username>/<your-repo>.git
 
 # Navigate into the project folder
+
 cd <your-repo>
 
 # Install dependencies
+
 npm install
 
 # Run the development server
+
 gatsby develop
 
 The site should now be running at http://localhost:8000.
+
+---
+
+## 🧪 Quality gate
+
+Every change should pass the same gate locally and in CI:
+
+```bash
+npm run format:check   # Prettier formatting check
+npm run lint           # ESLint
+npm test               # Jest unit tests
+npm run verify         # all three, in order
+```
+
+-   `npm run format` rewrites files with Prettier.
+-   On Node 20+, install with `npm install --ignore-scripts`: the current Gatsby 3
+    stack pins `sharp@0.27`, which has no prebuilt binary for modern Node. This is
+    temporary and is resolved by the dependency upgrade work.
+-   CI runs on push and pull request via `.github/workflows/ci.yml`.
+-   `gatsby build` is not part of the gate yet; it needs Contentful credentials
+    and a Gatsby-supported Node version.
 
 ---
 
@@ -69,9 +94,9 @@ The site should now be running at http://localhost:8000.
 
 This project is frontend-only, ideal as a starter template for restaurant websites.
 
-- Customize menus, blogs, and team info via Contentful
-- Replace images, colors, and branding to match your restaurant
-- Add backend functionality if needed (e.g., for reservations or contact forms)
+-   Customize menus, blogs, and team info via Contentful
+-   Replace images, colors, and branding to match your restaurant
+-   Add backend functionality if needed (e.g., for reservations or contact forms)
 
 ---
 
@@ -82,8 +107,6 @@ This project is frontend-only, ideal as a starter template for restaurant websit
 3. Commit your changes: git commit -m 'Add some feature'
 4. Push to the branch: git push origin feature/your-feature
 5. Open a Pull Request
-
-
 
 ### Author
 
