@@ -10,6 +10,8 @@ function BookingForm() {
         person: '',
     })
 
+    const [isSubmitting, setIsSubmitting] = useState(false)
+
     const { name, email, phone, date, time, person } = formData
 
     // ReactModal.setAppElement('#root');
@@ -18,6 +20,12 @@ function BookingForm() {
         setFormData({ ...formData, [e.target.name]: e.target.value })
 
     const onSubmit = e => {
+        e.preventDefault()
+
+        if (isSubmitting) return
+
+        setIsSubmitting(true)
+
         fetch('/', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -25,8 +33,7 @@ function BookingForm() {
         })
             .then(() => alert('Success'))
             .catch(error => alert(error))
-
-        e.preventDefault()
+            .finally(() => setIsSubmitting(false))
     }
 
     return (
@@ -124,7 +131,12 @@ function BookingForm() {
                         <option value='10'>10</option>
                     </select>
                 </div>
-                <input type='submit' className='button submit' value='Submit' />
+                <input
+                    type='submit'
+                    className='button submit'
+                    value={isSubmitting ? 'Submitting...' : 'Submit'}
+                    disabled={isSubmitting}
+                />
             </form>
         </section>
     )
