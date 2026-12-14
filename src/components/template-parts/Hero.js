@@ -42,7 +42,7 @@ const Hero = ({ slug }) => {
                             <div className='d-sm-flex flex-wrap'>
                                 <Link
                                     className='button button-hero button-shadow'
-                                    to='/booking'
+                                    to='/book'
                                 >
                                     Book Now
                                 </Link>
