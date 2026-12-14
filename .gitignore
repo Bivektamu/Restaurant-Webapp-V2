@@ -68,5 +68,8 @@ yarn-error.log
 # Yarn Integrity file
 .yarn-integrity
 
+# pnpm
+pnpm-debug.log*
+
 #Insights while working on the project
 .insights

@@ -59,11 +59,13 @@ cd <your-repo>
 
 # Install dependencies
 
-npm install
+nvm use
+
+pnpm install
 
 # Run the development server
 
-gatsby develop
+pnpm develop
 
 The site should now be running at http://localhost:8000.
 
@@ -74,16 +76,17 @@ The site should now be running at http://localhost:8000.
 Every change should pass the same gate locally and in CI:
 
 ```bash
-npm run format:check   # Prettier formatting check
-npm run lint           # ESLint
-npm test               # Jest unit tests
-npm run verify         # all three, in order
+pnpm run format:check   # Prettier formatting check
+pnpm run lint           # ESLint
+pnpm test               # Jest unit tests
+pnpm run verify         # all three, in order
 ```
 
--   `npm run format` rewrites files with Prettier.
--   On Node 20+, install with `npm install --ignore-scripts`: the current Gatsby 3
-    stack pins `sharp@0.27`, which has no prebuilt binary for modern Node. This is
-    temporary and is resolved by the dependency upgrade work.
+-   `pnpm run format` rewrites files with Prettier.
+-   Node is pinned in `.nvmrc` and `engines` to 16, the version this Gatsby 3
+    stack is pinned to until the upgrade. CI installs from the same pin.
+-   Dependencies are locked with pnpm (see `packageManager` in `package.json`);
+    CI installs with `pnpm install --frozen-lockfile`.
 -   CI runs on push and pull request via `.github/workflows/ci.yml`.
 -   `gatsby build` is not part of the gate yet; it needs Contentful credentials
     and a Gatsby-supported Node version.
