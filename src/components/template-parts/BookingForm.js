@@ -38,7 +38,7 @@ function BookingForm() {
                 data-netlify='true'
                 netlify-honeypot='bot-field'
                 name='bookForm'
-                onSubmit={() => onSubmit(e)} // eslint-disable-line no-undef -- EVT-01: `e` is out of scope; fix tracked separately
+                onSubmit={onSubmit}
             >
                 <input type='hidden' name='form-name' value='bookForm' />
                 <div className='wrapper '>
