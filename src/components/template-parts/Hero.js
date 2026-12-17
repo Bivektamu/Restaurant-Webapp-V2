@@ -25,11 +25,12 @@ const Hero = ({ slug }) => {
             }
         }
     `)
-    let heroContent = data.allContentfulHero.edges.filter(
-        item => item.node.slug === slug
+    const hero = data.allContentfulHero?.edges?.find(
+        item => item.node?.slug === slug
     )
+    if (!hero) return null
 
-    const { title, content, heroSlider } = heroContent[0].node
+    const { title, content, heroSlider } = hero.node
 
     return (
         <section className='hero-banner'>
@@ -106,7 +107,7 @@ const Hero = ({ slug }) => {
                     </ul>
                 </div>
                 <div className='hero-right'>
-                    <Carousel slides={heroSlider && heroSlider} />
+                    {heroSlider && <Carousel slides={heroSlider} />}
                 </div>
             </div>
         </section>
