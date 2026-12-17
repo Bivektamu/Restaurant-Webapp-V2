@@ -1,7 +1,7 @@
 import React from 'react'
 import { useStaticQuery, graphql } from 'gatsby'
 
-import BackgroundImage from 'gatsby-background-image'
+import { BgImage } from 'gbimage-bridge'
 import { Link } from 'gatsby'
 
 function Reservation() {
@@ -13,15 +13,7 @@ function Reservation() {
                         title
                         heading
                         featuredImage {
-                            fluid {
-                                tracedSVG
-                                srcWebp
-                                srcSetWebp
-                                aspectRatio
-                                sizes
-                                src
-                                srcSet
-                            }
+                            gatsbyImageData(layout: FULL_WIDTH)
                         }
                     }
                 }
@@ -44,21 +36,16 @@ function Reservation() {
         </div>
     )
 
-    const fluid = featuredImage?.fluid
+    const image = featuredImage?.gatsbyImageData
 
-    if (!fluid) {
+    if (!image) {
         return <section id='reservation'>{content}</section>
     }
 
     return (
-        <BackgroundImage
-            Tag='section'
-            id='reservation'
-            fluid={fluid}
-            alt={title}
-        >
+        <BgImage Tag='section' id='reservation' image={image} alt={title}>
             {content}
-        </BackgroundImage>
+        </BgImage>
     )
 }
 

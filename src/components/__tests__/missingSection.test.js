@@ -12,9 +12,9 @@ import Popular from '../template-parts/Popular'
 import RecentBlog from '../template-parts/RecentBlog'
 import Testimonials from '../template-parts/Testimonials'
 
-jest.mock('gatsby-background-image', () => ({
+jest.mock('gbimage-bridge', () => ({
     __esModule: true,
-    default: ({ children }) => children,
+    BgImage: ({ children }) => children,
 }))
 
 jest.mock('react-slick', () => ({

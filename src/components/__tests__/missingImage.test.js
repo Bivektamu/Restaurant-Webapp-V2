@@ -10,12 +10,16 @@ import Carousel from '../template-parts/Carousel'
 import Menus from '../template-parts/Menus'
 import Testimonials from '../template-parts/Testimonials'
 
-jest.mock('gatsby-background-image', () => ({
+jest.mock('gbimage-bridge', () => ({
     __esModule: true,
-    default: ({ children, fluid }) =>
+    BgImage: ({ children, image, Tag, ...rest }) =>
         require('react').createElement(
             'section',
-            { 'data-testid': 'background-image', 'data-fluid': Boolean(fluid) },
+            {
+                ...rest,
+                'data-testid': 'background-image',
+                'data-image': String(Boolean(image)),
+            },
             children
         ),
 }))
@@ -118,7 +122,7 @@ describe('missing featured images degrade gracefully', () => {
         expect(screen.queryByTestId('gatsby-image')).not.toBeInTheDocument()
     })
 
-    it('Reservation falls back to a plain section without fluid', () => {
+    it('Reservation falls back to a plain section without image data', () => {
         useStaticQuery.mockReturnValue({
             allContentfulSection: {
                 edges: [
@@ -141,7 +145,7 @@ describe('missing featured images degrade gracefully', () => {
         expect(screen.queryByTestId('background-image')).not.toBeInTheDocument()
     })
 
-    it('Reservation still uses BackgroundImage when fluid exists', () => {
+    it('Reservation still uses BgImage when gatsbyImageData exists', () => {
         useStaticQuery.mockReturnValue({
             allContentfulSection: {
                 edges: [
@@ -149,7 +153,14 @@ describe('missing featured images degrade gracefully', () => {
                         node: {
                             title: 'Reserve',
                             heading: 'Book a table',
-                            featuredImage: { fluid: { src: 'x.jpg' } },
+                            featuredImage: {
+                                gatsbyImageData: {
+                                    layout: 'fullWidth',
+                                    width: 100,
+                                    height: 100,
+                                    images: {},
+                                },
+                            },
                         },
                     },
                 ],
@@ -159,7 +170,7 @@ describe('missing featured images degrade gracefully', () => {
         render(<Reservation />)
 
         expect(screen.getByTestId('background-image')).toHaveAttribute(
-            'data-fluid',
+            'data-image',
             'true'
         )
     })
