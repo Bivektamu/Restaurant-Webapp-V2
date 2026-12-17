@@ -3,8 +3,7 @@ import { render, screen } from '@testing-library/react'
 import Card from '../Card'
 
 // Card only consumes the shape passed in props, so it can be tested without
-// GraphQL or Contentful. One item per render: DATA-03 makes multi-item
-// renders share state, and that stays a separate roadmap item.
+// GraphQL or Contentful.
 
 const featuredImage = {
     gatsbyImageData: {
@@ -56,5 +55,72 @@ describe('Card', () => {
             'href',
             '/blogs/kitchen-stories'
         )
+    })
+
+    it('renders each recent-news card with its own link', () => {
+        render(
+            <Card
+                slug='recent-news'
+                items={[
+                    blogItem,
+                    {
+                        node: {
+                            id: 'blog-2',
+                            title: 'Second Story',
+                            slug: 'second-story',
+                            featuredImage,
+                        },
+                    },
+                ]}
+            />
+        )
+
+        const links = screen.getAllByRole('link', { name: 'Read More' })
+        expect(links).toHaveLength(2)
+        expect(links[0]).toHaveAttribute('href', '/blogs/kitchen-stories')
+        expect(links[1]).toHaveAttribute('href', '/blogs/second-story')
+        expect(
+            screen.getByRole('heading', { name: 'Second Story' })
+        ).toBeInTheDocument()
+    })
+
+    it('renders each chef card with its own title and social links', () => {
+        const chef = (id, name, jobTitle, handle) => ({
+            node: {
+                id,
+                featuredImage,
+                name,
+                jobTitle,
+                facebookPage: `https://facebook.com/${handle}`,
+                twitterPage: `https://twitter.com/${handle}`,
+                instagramPage: `https://instagram.com/${handle}`,
+                skypeId: `${handle}.skype`,
+            },
+        })
+
+        render(
+            <Card
+                slug='chefs'
+                items={[
+                    chef('chef-1', 'Asha', 'Head Chef', 'asha'),
+                    chef('chef-2', 'Ravi', 'Sous Chef', 'ravi'),
+                ]}
+            />
+        )
+
+        expect(
+            screen.getByRole('heading', { name: 'Asha' })
+        ).toBeInTheDocument()
+        expect(
+            screen.getByRole('heading', { name: 'Ravi' })
+        ).toBeInTheDocument()
+        expect(screen.getByText('Head Chef')).toBeInTheDocument()
+        expect(screen.getByText('Sous Chef')).toBeInTheDocument()
+
+        const links = screen.getAllByRole('link')
+        expect(links).toHaveLength(8)
+        expect(links[0]).toHaveAttribute('href', 'https://facebook.com/asha')
+        expect(links[4]).toHaveAttribute('href', 'https://facebook.com/ravi')
+        expect(screen.queryByText('Read More')).not.toBeInTheDocument()
     })
 })

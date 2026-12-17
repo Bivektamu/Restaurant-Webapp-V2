@@ -3,13 +3,13 @@ import { GatsbyImage } from 'gatsby-plugin-image'
 import { Link } from 'gatsby'
 
 function Card({ slug, items }) {
-    var cardTitle, cardInfo, link
-
     const cards = items.map(item => {
         const { id, menuName, featuredImage, description } = item.node
 
-        cardTitle = menuName
-        cardInfo = description && description.description
+        let cardTitle = menuName
+        let cardInfo = description && description.description
+        let link
+        let socialLinks
 
         if (slug === 'recent-news') {
             const { title } = item.node
@@ -30,7 +30,7 @@ function Card({ slug, items }) {
             cardTitle = name
             cardInfo = jobTitle
 
-            var socialLinks = (
+            socialLinks = (
                 <>
                     <div className='social-links'>
                         <a
