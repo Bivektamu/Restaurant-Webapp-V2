@@ -20,11 +20,10 @@ function Offer() {
         }
     `)
 
-    const {
-        title,
-        heading,
-        featuredImage,
-    } = data.allContentfulSection.edges[0].node
+    const node = data.allContentfulSection?.edges?.[0]?.node
+    if (!node) return null
+
+    const { title, heading, featuredImage } = node
 
     return (
         <section id='offer'>

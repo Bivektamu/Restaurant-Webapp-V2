@@ -34,7 +34,10 @@ function Menus() {
         }
     `)
 
-    const { title, heading } = data.allContentfulSection.edges[0].node
+    const section = data.allContentfulSection?.edges?.[0]?.node
+    if (!section) return null
+
+    const { title, heading } = section
     const menus = data.allContentfulMenuItems.edges
 
     const mennuItems = menus.map(item => {
@@ -51,7 +54,7 @@ function Menus() {
                 </div>
                 <div className='wrapper'>
                     <h3 className='title'>{menuName}</h3>
-                    <p>{description.description}</p>
+                    <p>{description && description.description}</p>
                     <span>${price}</span>
                 </div>
             </div>

@@ -20,7 +20,10 @@ function Footer() {
         }
     `)
 
-    const { title, heading, openTimes } = data.allContentfulFooter.edges[0].node
+    const node = data.allContentfulFooter?.edges?.[0]?.node
+    if (!node) return null
+
+    const { title, heading, openTimes } = node
 
     const Bold = ({ children }) => <span className='bold'>{children}</span>
     const Text = ({ children }) => <p>{children}</p>
@@ -33,7 +36,7 @@ function Footer() {
             [BLOCKS.PARAGRAPH]: (node, children) => <Text>{children}</Text>,
         },
     }
-    const times = renderRichText(openTimes, options)
+    const times = openTimes ? renderRichText(openTimes, options) : null
 
     return (
         <footer>

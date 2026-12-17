@@ -44,7 +44,10 @@ function RecentBlog() {
     // console.log(data);
 
     const recent = data.allContentfulPost.edges
-    const { title, heading, slug } = data.allContentfulSection.edges[0].node
+    const section = data.allContentfulSection?.edges?.[0]?.node
+    if (!section) return null
+
+    const { title, heading, slug } = section
 
     return (
         <section id='blog'>

@@ -37,7 +37,10 @@ function Chefs() {
         }
     `)
 
-    const { title, heading, slug } = data.allContentfulSection.edges[0].node
+    const section = data.allContentfulSection?.edges?.[0]?.node
+    if (!section) return null
+
+    const { title, heading, slug } = section
     const chefs = data.allContentfulChef.edges
 
     return (

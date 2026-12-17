@@ -39,7 +39,10 @@ const Testimonials = () => {
         }
     `)
 
-    const { title, heading } = data.allContentfulSection.edges[0].node
+    const section = data.allContentfulSection?.edges?.[0]?.node
+    if (!section) return null
+
+    const { title, heading } = section
     const testimonials = data.allContentfulTestimonial.edges
 
     const settings = {
@@ -69,7 +72,7 @@ const Testimonials = () => {
                         />
                     </div>
                     <div className='car-info'>
-                        <p>{testimonial.testimonial}</p>
+                        <p>{testimonial && testimonial.testimonial}</p>
                         <h2 className='title'>
                             {name}, <span className='position'>{jobTitle}</span>
                         </h2>
