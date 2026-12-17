@@ -23,7 +23,9 @@ const Carousel = ({ slides }) => {
     const carousel_Slides = slides.map(({ gatsbyImageData, id }) => {
         return (
             <div key={id}>
-                <GatsbyImage image={gatsbyImageData} alt='Slide' />
+                {gatsbyImageData && (
+                    <GatsbyImage image={gatsbyImageData} alt='Slide' />
+                )}
             </div>
         )
     })

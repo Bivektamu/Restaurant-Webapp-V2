@@ -29,11 +29,13 @@ function Offer() {
         <section id='offer'>
             <div className='grid-2'>
                 <div>
-                    <GatsbyImage
-                        className='block'
-                        image={featuredImage.gatsbyImageData}
-                        alt={title}
-                    />
+                    {featuredImage?.gatsbyImageData && (
+                        <GatsbyImage
+                            className='block'
+                            image={featuredImage.gatsbyImageData}
+                            alt={title}
+                        />
+                    )}
                 </div>
                 <div>
                     <div className='wrapper'>

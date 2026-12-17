@@ -65,11 +65,13 @@ const Testimonials = () => {
             <div key={id}>
                 <div className='grid-2'>
                     <div className='wrap'>
-                        <GatsbyImage
-                            image={avatar.gatsbyImageData}
-                            width={100}
-                            alt={name}
-                        />
+                        {avatar?.gatsbyImageData && (
+                            <GatsbyImage
+                                image={avatar.gatsbyImageData}
+                                width={100}
+                                alt={name}
+                            />
+                        )}
                     </div>
                     <div className='car-info'>
                         <p>{testimonial && testimonial.testimonial}</p>

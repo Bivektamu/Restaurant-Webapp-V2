@@ -45,7 +45,8 @@ const Blog = ({ data: { blog } }) => {
                 ),
                 [BLOCKS.PARAGRAPH]: (node, children) => <Text>{children}</Text>,
                 [BLOCKS.EMBEDDED_ASSET]: node => {
-                    const imgSrc = node.data.target.gatsbyImageData
+                    const imgSrc = node.data?.target?.gatsbyImageData
+                    if (!imgSrc) return null
                     return (
                         <>
                             <GatsbyImage image={imgSrc} />
@@ -65,7 +66,9 @@ const Blog = ({ data: { blog } }) => {
                     &lt;&nbsp;Back to Blogs
                 </Link>
                 <h3 className='title'>{title}</h3>
-                <GatsbyImage image={featuredImage.gatsbyImageData} />
+                {featuredImage?.gatsbyImageData && (
+                    <GatsbyImage image={featuredImage.gatsbyImageData} />
+                )}
                 {/* <p className='description'>{description}</p> */}
                 {body && body}
             </section>

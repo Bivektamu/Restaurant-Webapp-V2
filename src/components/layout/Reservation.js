@@ -34,20 +34,30 @@ function Reservation() {
 
     const { title, heading, featuredImage } = node
 
+    const content = (
+        <div className='wrapper'>
+            <h3>{title}</h3>
+            <h2 className='heading'>{heading}</h2>
+            <Link to='/book'>
+                <button className='button'>Book Table</button>
+            </Link>
+        </div>
+    )
+
+    const fluid = featuredImage?.fluid
+
+    if (!fluid) {
+        return <section id='reservation'>{content}</section>
+    }
+
     return (
         <BackgroundImage
             Tag='section'
             id='reservation'
-            fluid={featuredImage.fluid}
+            fluid={fluid}
             alt={title}
         >
-            <div className='wrapper'>
-                <h3>{title}</h3>
-                <h2 className='heading'>{heading}</h2>
-                <Link to='/book'>
-                    <button className='button'>Book Table</button>
-                </Link>
-            </div>
+            {content}
         </BackgroundImage>
     )
 }

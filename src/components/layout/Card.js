@@ -68,11 +68,13 @@ function Card({ slug, items }) {
 
         return (
             <div key={id}>
-                <GatsbyImage
-                    className='block'
-                    image={featuredImage.gatsbyImageData}
-                    alt='Popular Menu Items'
-                />
+                {featuredImage?.gatsbyImageData && (
+                    <GatsbyImage
+                        className='block'
+                        image={featuredImage.gatsbyImageData}
+                        alt='Popular Menu Items'
+                    />
+                )}
                 <div className='wrapper'>
                     <h2 className='title'>{cardTitle && cardTitle}</h2>
                     {cardInfo && <p>{cardInfo && cardInfo}</p>}
