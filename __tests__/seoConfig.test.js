@@ -14,6 +14,14 @@ describe('SEO configuration', () => {
         expect(config.siteMetadata.siteUrl).toBe(SITE_URL)
     })
 
+    it('uses restaurant branding instead of the starter defaults', () => {
+        const { title, description, author } = config.siteMetadata
+
+        expect(title).toBe('Restaurant Web App')
+        expect(description).not.toMatch(/Gatsby|Kick off your next/)
+        expect(author).toBe('Bivek Jang Gurung')
+    })
+
     it('uses a Gatsby 5-compatible sitemap plugin', () => {
         expect(pkg.dependencies['gatsby-plugin-sitemap']).toMatch(/^\^6\./)
     })

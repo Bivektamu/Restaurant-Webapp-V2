@@ -6,9 +6,9 @@ if (process.env.NODE_ENV !== 'production') {
 
 module.exports = {
     siteMetadata: {
-        title: `Gatsby Default Starter`,
-        description: `Kick off your next, great Gatsby project with this default starter. This barebones starter ships with the main Gatsby configuration files you might need.`,
-        author: `@gatsbyjs`,
+        title: `Restaurant Web App`,
+        description: `A modern restaurant website — explore our menu, book a table, and read the latest news from our kitchen.`,
+        author: `Bivek Jang Gurung`,
         siteUrl: `https://restaurantapp.netlify.app`,
     },
     plugins: [
