@@ -23,6 +23,15 @@ describe('Package identity', () => {
     })
 })
 
+describe('README accuracy', () => {
+    it('describes SEO and form handling consistently with the code', () => {
+        expect(readme).toMatch(/Gatsby `Head`/)
+        expect(readme).toMatch(/Netlify Forms/)
+        expect(readme).not.toMatch(/frontend[- ]only/i)
+        expect(readme).toMatch(/\/sitemap-index\.xml/)
+    })
+})
+
 describe('License', () => {
     it('uses MIT consistently across LICENSE, package.json and README', () => {
         expect(pkg.license).toBe('MIT')
