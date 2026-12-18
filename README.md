@@ -96,8 +96,8 @@ pnpm run verify         # all three, in order
 ```
 
 -   `pnpm run format` rewrites files with Prettier.
--   Node is pinned in `.nvmrc` and `engines` to 16, the version this Gatsby 3
-    stack is pinned to until the upgrade. CI installs from the same pin.
+-   Node is pinned in `.nvmrc` to 22 (Gatsby 5 supports Node 18 and newer), and
+    `engines` accepts `>=18.0.0 <26`. CI and Netlify use the same pin.
 -   Dependencies are locked with pnpm (see `packageManager` in `package.json`);
     CI installs with `pnpm install --frozen-lockfile`.
 -   CI runs on push and pull request via `.github/workflows/ci.yml`.

@@ -14,8 +14,8 @@ describe('SEO configuration', () => {
         expect(config.siteMetadata.siteUrl).toBe(SITE_URL)
     })
 
-    it('uses a Gatsby 3-compatible sitemap plugin', () => {
-        expect(pkg.dependencies['gatsby-plugin-sitemap']).toMatch(/^\^4\./)
+    it('uses a Gatsby 5-compatible sitemap plugin', () => {
+        expect(pkg.dependencies['gatsby-plugin-sitemap']).toMatch(/^\^6\./)
     })
 
     it('excludes non-content routes from the sitemap', () => {
@@ -38,9 +38,7 @@ describe('SEO configuration', () => {
         expect(robots).toMatch(/^User-agent: \*$/m)
         expect(robots).toMatch(/^Allow: \/$/m)
         expect(robots).not.toMatch(/^Disallow: \/$/m)
-        expect(robots).toContain(
-            `Sitemap: ${SITE_URL}/sitemap/sitemap-index.xml`
-        )
+        expect(robots).toContain(`Sitemap: ${SITE_URL}/sitemap-index.xml`)
     })
 
     it('ships a default social share image', () => {
