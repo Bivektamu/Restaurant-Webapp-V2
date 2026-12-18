@@ -57,21 +57,21 @@ const Hero = ({ slug }) => {
                         <li>
                             <StaticImage
                                 src='../../images/icons/fas-service-icon.png'
-                                alt='icon'
+                                alt=''
                             />
                             <h4>Fast Service</h4>
                         </li>
                         <li>
                             <StaticImage
                                 src='../../images/icons/fresh-food-icon.png'
-                                alt='icon'
+                                alt=''
                             />
                             <h4>Fresh Food</h4>
                         </li>
                         <li>
                             <StaticImage
                                 src='../../images/icons/support-icon.png'
-                                alt='icon'
+                                alt=''
                             />
                             <h4>24/7 Support</h4>
                         </li>

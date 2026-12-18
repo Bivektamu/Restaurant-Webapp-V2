@@ -11,9 +11,10 @@ function graphql(strings, ...values) {
 }
 
 const Link = React.forwardRef(function LinkMock(
-    { to, children, ...rest },
+    { to, children, activeClassName, ...rest },
     ref
 ) {
+    // activeClassName is a Gatsby-only prop; keep it out of the DOM.
     return React.createElement('a', { ...rest, href: to, ref }, children)
 })
 

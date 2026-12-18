@@ -16,7 +16,7 @@ const Header = () => {
                 <Link id='logo' to='/'>
                     <StaticImage
                         src='../images/nav/logo.png'
-                        alt='A Gatsby astronaut'
+                        alt='Restaurant Web App'
                         width={100}
                         formats={['auto', 'webp', 'avif']}
                     />
@@ -38,7 +38,7 @@ const Header = () => {
                             >
                                 <StaticImage
                                     src='../images/nav/nav-home.png'
-                                    alt='Icon'
+                                    alt=''
                                     className='img'
                                     width={20}
                                 />
@@ -54,7 +54,7 @@ const Header = () => {
                             >
                                 <StaticImage
                                     src='../images/nav/nav-menu.png'
-                                    alt='Icon'
+                                    alt=''
                                     className='img'
                                     width={20}
                                 />
@@ -70,7 +70,7 @@ const Header = () => {
                             >
                                 <StaticImage
                                     src='../images/nav/nav-book.png'
-                                    alt='Icon'
+                                    alt=''
                                     className='img'
                                     width={20}
                                 />
@@ -87,7 +87,7 @@ const Header = () => {
                             >
                                 <StaticImage
                                     src='../images/nav/nav-blog.png'
-                                    alt='Icon'
+                                    alt=''
                                     className='img'
                                     width={20}
                                 />
@@ -103,7 +103,7 @@ const Header = () => {
                             >
                                 <StaticImage
                                     src='../images/nav/nav-about.png'
-                                    alt='Icon'
+                                    alt=''
                                     className='img'
                                     width={20}
                                 />
@@ -119,7 +119,7 @@ const Header = () => {
                             >
                                 <StaticImage
                                     src='../images/nav/nav-contact.png'
-                                    alt='Icon'
+                                    alt=''
                                     className='img'
                                     width={20}
                                 />

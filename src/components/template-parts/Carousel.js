@@ -24,7 +24,7 @@ const Carousel = ({ slides }) => {
         return (
             <div key={id}>
                 {gatsbyImageData && (
-                    <GatsbyImage image={gatsbyImageData} alt='Slide' />
+                    <GatsbyImage image={gatsbyImageData} alt='' />
                 )}
             </div>
         )

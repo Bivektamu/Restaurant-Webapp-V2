@@ -46,11 +46,15 @@ const Blog = ({ data: { blog } }) => {
                 ),
                 [BLOCKS.PARAGRAPH]: (node, children) => <Text>{children}</Text>,
                 [BLOCKS.EMBEDDED_ASSET]: node => {
-                    const imgSrc = node.data?.target?.gatsbyImageData
+                    const target = node.data?.target
+                    const imgSrc = target?.gatsbyImageData
                     if (!imgSrc) return null
                     return (
                         <>
-                            <GatsbyImage image={imgSrc} />
+                            <GatsbyImage
+                                image={imgSrc}
+                                alt={target?.description || target?.title || ''}
+                            />
                         </>
                     )
                 },
@@ -73,7 +77,10 @@ const Blog = ({ data: { blog } }) => {
                 </Link>
                 <h3 className='title'>{title}</h3>
                 {featuredImage?.gatsbyImageData && (
-                    <GatsbyImage image={featuredImage.gatsbyImageData} />
+                    <GatsbyImage
+                        image={featuredImage.gatsbyImageData}
+                        alt={title || ''}
+                    />
                 )}
                 {/* <p className='description'>{description}</p> */}
                 {body && body}
@@ -96,6 +103,8 @@ export const query = graphql`
                     ... on ContentfulAsset {
                         __typename
                         contentful_id
+                        title
+                        description
                         gatsbyImageData
                     }
                 }

@@ -72,7 +72,7 @@ function Card({ slug, items }) {
                     <GatsbyImage
                         className='block'
                         image={featuredImage.gatsbyImageData}
-                        alt='Popular Menu Items'
+                        alt={cardTitle || ''}
                     />
                 )}
                 <div className='wrapper'>
