@@ -1,13 +1,13 @@
 {
-  "name": "gatsby-starter-default",
+  "name": "restaurant-webapp-v2",
   "private": true,
-  "description": "A simple starter to get up and developing quickly with Gatsby",
+  "description": "Restaurant website built with Gatsby and Contentful",
   "version": "0.1.0",
   "engines": {
     "node": ">=18.0.0 <26"
   },
   "packageManager": "pnpm@8.15.9",
-  "author": "Kyle Mathews <mathews.kyle@gmail.com>",
+  "author": "Bivek Jang Gurung",
   "dependencies": {
     "dotenv": "^8.2.0",
     "gatsby": "^5.16.1",
@@ -44,7 +44,9 @@
     "prettier": "2.2.1"
   },
   "keywords": [
-    "gatsby"
+    "gatsby",
+    "restaurant",
+    "contentful"
   ],
   "license": "0BSD",
   "scripts": {
@@ -61,9 +63,9 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/gatsbyjs/gatsby-starter-default"
+    "url": "https://github.com/Bivektamu/Restaurant-Webapp-V2.git"
   },
   "bugs": {
-    "url": "https://github.com/gatsbyjs/gatsby/issues"
+    "url": "https://github.com/Bivektamu/Restaurant-Webapp-V2/issues"
   }
 }
