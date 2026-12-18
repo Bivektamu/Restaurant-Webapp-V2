@@ -5,6 +5,7 @@ import { GatsbyImage } from 'gatsby-plugin-image'
 import { BLOCKS, MARKS } from '@contentful/rich-text-types'
 import { renderRichText } from 'gatsby-source-contentful/rich-text'
 import Layout from '../layout'
+import SEO from '../seo'
 
 const Blog = ({ data: { blog } }) => {
     useEffect(() => {
@@ -61,6 +62,10 @@ const Blog = ({ data: { blog } }) => {
 
     return (
         <Layout>
+            <SEO
+                title={title}
+                description={`${title} — stories and updates from our restaurant blog.`}
+            />
             <section id='blog-details'>
                 <Link className='back' to='/blogs'>
                     &lt;&nbsp;Back to Blogs

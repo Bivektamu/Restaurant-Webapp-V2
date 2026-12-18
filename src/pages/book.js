@@ -4,13 +4,17 @@ import * as React from 'react'
 
 import Layout from '../components/layout'
 import BookingForm from '../components/template-parts/BookingForm'
-// import SEO from "../components/seo"
+import SEO from '../components/seo'
 
 import Hero from '../components/template-parts/Hero'
 
 const Book = () => {
     return (
         <Layout>
+            <SEO
+                title='Book a Table'
+                description='Reserve your table online for an unforgettable dining experience.'
+            />
             <Hero slug='page-book' />
             <BookingForm />
         </Layout>

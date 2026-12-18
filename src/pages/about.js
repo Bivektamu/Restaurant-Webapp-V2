@@ -3,7 +3,7 @@ import * as React from 'react'
 // import { StaticImage } from "gatsby-plugin-image"
 
 import Layout from '../components/layout'
-// import SEO from "../components/seo"
+import SEO from '../components/seo'
 
 import Hero from '../components/template-parts/Hero'
 import Chefs from '../components/template-parts/Chefs'
@@ -13,6 +13,10 @@ import Testimonials from '../components/template-parts/Testimonials'
 const About = () => {
     return (
         <Layout>
+            <SEO
+                title='About Us'
+                description='Meet our chefs and discover the story and people behind our restaurant.'
+            />
             <Hero slug='page-about' />
             <Chefs />
             <Testimonials />

@@ -30,6 +30,8 @@ jest.mock('react-slick', () => ({
         require('react').createElement('div', null, children),
 }))
 
+jest.mock('../seo', () => () => null)
+
 jest.mock('../layout', () => ({
     __esModule: true,
     default: ({ children }) =>
