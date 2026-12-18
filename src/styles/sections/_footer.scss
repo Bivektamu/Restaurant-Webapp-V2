@@ -1,0 +1,91 @@
+footer {
+  background: $orange;
+  color: $white;
+  font-family: 'Poppins';
+
+  .flex-2>* {
+    width: 25rem;
+  }
+
+  h3 {
+    margin-bottom: 3rem;
+  }
+
+  p {
+    color: $white;
+    margin-bottom: 0;
+    width: 100%;
+    position: relative;
+
+    code {
+      font-family: 'Poppins';
+      position: absolute;
+      right: 0;
+    }
+  }
+}
+
+
+#default {
+  padding-top: 10rem;
+
+  .heading {
+    color: $orange;
+    font-size: 9rem;
+  }
+}
+
+#bug {
+  width: 30px;
+  transform: rotate(180deg);
+  position: absolute;
+  left: calc(30% + 16vw);
+  top: -40px;
+  animation: bugmove 8s infinite;
+
+  &:after {
+    content: '';
+    position: absolute;
+    top: 26px;
+    /* bottom: 0; */
+    right: 0;
+    left: 0;
+    margin: auto;
+    width: 2px;
+    height: 200px;
+    background-color: rgb(3, 148, 207);
+  }
+}
+
+@keyframes bugmove {
+  0% {
+    top: -40px;
+  }
+
+  20% {
+    top: 30px;
+    transform: rotate(180deg) rotateY(45deg);
+
+  }
+
+  30% {
+    top: 50px;
+    transform: rotate(180deg) rotateY(45deg);
+
+  }
+
+  50% {
+    top: 120px;
+    transform: rotate(180deg) rotateY(0);
+
+
+  }
+
+  75% {
+    top: 170px;
+  }
+
+  100% {
+    top: -40px;
+  }
+}

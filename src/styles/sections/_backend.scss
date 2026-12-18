@@ -1,0 +1,105 @@
+// Backend css
+.dashboard {
+  padding: 10rem 0;
+
+  .table {
+    >div {
+      @include grid(0.5fr 1.5fr 2fr 1fr, 0.2rem, 1rem);
+
+      .flex {
+        @include flex(space-between, flex-start);
+      }
+
+      // font-size: 2.2rem;
+
+      h3 {
+        font-size: 2rem;
+      }
+
+      p {
+        font-size: 1.5rem;
+      }
+
+      &>* {
+        padding: 1.5rem 1rem;
+      }
+
+      &:first-of-type>* {
+        background: #f4f4f4;
+
+      }
+
+
+    }
+
+    th,
+    td {
+      padding: 1rem;
+      text-align: left;
+    }
+  }
+}
+
+#banner {
+  padding: 10rem 0;
+}
+
+.user {
+  color: $orange;
+  margin-bottom: 3rem;
+}
+
+.custom-file {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  height: calc(1.5em + .75rem + 2px);
+  margin-bottom: 0;
+
+  .custom-file-input {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: calc(1.5em + .75rem + 2px);
+    margin: 0;
+    opacity: 0;
+  }
+
+    label {
+      display: inline-block;
+      margin-bottom: .5rem;
+
+        &.custom-file-label {
+          position: absolute;
+          top: 0;
+          right: 0;
+          left: 0;
+          z-index: 1;
+          height: calc(1.5em + .75rem + 2px);
+          padding: .375rem .75rem;
+          font-weight: 400;
+          line-height: 1.5;
+          color: #495057;
+          background-color: #fff;
+          border: 1px solid #ced4da;
+          border-radius: .25rem;
+
+            &::after {
+                position: absolute;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 3;
+                display: block;
+                height: calc(1.5em + .75rem);
+                padding: .375rem .75rem;
+                line-height: 1.5;
+                color: #495057;
+                content: "Browse";
+                background-color: #e9ecef;
+                border-left: inherit;
+                border-radius: 0 .25rem .25rem 0;
+            }
+        }
+    }  
+}

@@ -1,0 +1,107 @@
+//header_area css
+.menu-trigger {
+  display: inline-block;
+  cursor: pointer;
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 999;
+
+  span {
+    height: 5px;
+    width: 30px;
+    background: $dark-blue;
+    display: block;
+    margin: 4px;
+    border-radius: 2px;
+  }
+}
+
+header {
+  position: fixed;
+  right: 0;
+  top: 0;
+  z-index: 999;
+  width: 18rem;
+  background: #fff;
+  height: 100%;
+  overflow: auto;
+  overflow-x: hidden;
+  box-shadow: -6px 0px 20px rgba(0, 0, 0, 0.1);
+  @include transition();
+
+  &.active {
+    margin-right: 0px;
+  }
+
+  #nav-toggle {
+    display: none;
+  }
+
+  .menu-header {
+    padding: 30px 0;
+  }
+
+  #logo {
+    width: 100%;
+    display: block;
+    text-align: center;
+    
+  }
+
+  .nav-wrapper {
+    .navbar {
+      padding: 0;
+
+      .navbar-nav {
+        width: 100%;
+        padding: 0;
+
+        .nav-item {
+          display: block;
+
+          &.submenu {
+            .dropdown-menu {
+              border: none;
+              margin-left: 30px;
+
+              .nav-item {
+                padding: 0;
+              }
+            }
+          }
+
+          .nav-link {
+            color: #000000;
+            text-transform: capitalize;
+            font-size: 12px;
+            padding: 10px 0px 10px 20px;
+            display: block;
+            text-align: left;
+            font-family: 'Poppins';
+            @include transition();
+
+            .img {
+              margin-right: 15px;
+              vertical-align: middle;
+              display: inline-block;
+              @include transition();
+            }
+
+            &:hover,
+            &.active,
+            &#blogs-link[aria-current='page'] {
+              background: $orange;
+              color: #fff;
+              box-shadow: 0 20px 20px rgba(244, 47, 44, 0.1);
+
+              img {
+                @include filter(brightness(0) invert(1));
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

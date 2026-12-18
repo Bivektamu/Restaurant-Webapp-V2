@@ -1,0 +1,131 @@
+//banner section
+.hero-banner {
+  overflow: visible;
+
+  .hero-wrapper {
+    position: relative;
+    min-height: calc(100vh - 10rem);
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .hero-left {
+      text-align: left;
+      margin-top: 0;
+      margin-bottom: 0;
+      width: 60%;
+      padding-right: 5rem;
+      position: relative;
+
+      .heading {
+        max-width: 40rem;
+      }
+
+      .hero-banner__video {
+        // background: url(./img/play-icon.png) left center no-repeat;
+        margin-left: 35px;
+        padding: 12px 5px 12px 45px !important;
+        font-size: 14px;
+        font-weight: 600;
+        color: #2f2d4e;
+      }
+
+      .hero-banner__video img {
+        margin-right: 7px;
+      }
+
+      .hero-info {
+        padding-top: 60px;
+        list-style: none;
+        display: block;
+
+        &:after {
+          content: '';
+          display: block;
+          clear: both;
+          display: table;
+        }
+
+        li {
+          float: left;
+          border-right: 1px solid #eeeeee;
+          margin-bottom: 0;
+          text-align: center;
+          padding-right: 2rem;
+          padding-left: 2rem;
+
+          h4 {
+            font-size: 1.8rem;
+            margin-top: 1.5rem;
+            text-transform: capitalize;
+            font-weight: 400;
+          }
+
+          &:first-child {
+            padding-left: 0;
+          }
+
+          &:last-child {
+            border-right: 0;
+            padding-right: 0;
+          }
+        }
+      }
+
+      .social-icons {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: -7.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        li {
+          margin-bottom: 35px;
+
+          &:last-child {
+            margin-bottom: 0;
+          }
+        }
+      }
+
+      .social-icons i,
+      .social-icons span {
+        font-size: 2.5rem;
+        color: $dark-blue;
+      }
+
+      .social-icons a:hover i,
+      .social-icons a:hover span {
+        color: #e22104;
+      }
+    }
+
+    .hero-right {
+      width: 40%;
+      float: right;
+      padding-left: 5rem;
+
+      .slick-slider {
+        .slick-dots {
+          top: 0;
+          bottom: 0;
+          right: -7.5rem;
+          margin: auto;
+          height: 10rem;
+          width: auto;
+          display: inline-block;
+
+          li {
+            display: block;
+            margin: 1rem 0;
+            width: 2rem;
+            height: 2rem;
+          }
+        }
+      }
+    }
+  }
+}
