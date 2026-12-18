@@ -21,3 +21,33 @@ describe('Netlify build configuration', () => {
         )
     })
 })
+
+describe('Netlify headers and redirects', () => {
+    it('ships security headers for every route', () => {
+        const headers = read('static/_headers')
+
+        expect(headers).toMatch(/^\/\*$/m)
+        expect(headers).toMatch(/X-Frame-Options:\s*DENY/i)
+        expect(headers).toMatch(/X-Content-Type-Options:\s*nosniff/i)
+        expect(headers).toMatch(
+            /Referrer-Policy:\s*strict-origin-when-cross-origin/i
+        )
+        expect(headers).toMatch(/Permissions-Policy:/i)
+        expect(headers).toMatch(
+            /Strict-Transport-Security:\s*max-age=31536000/i
+        )
+
+        const csp = headers.match(/Content-Security-Policy:\s*(.+)/i)
+        expect(csp).not.toBeNull()
+        expect(csp[1]).toMatch(/default-src 'self'/)
+        expect(csp[1]).toMatch(/frame-ancestors 'none'/)
+        expect(csp[1]).toMatch(/object-src 'none'/)
+    })
+
+    it('redirects legacy /booking and /blog URLs permanently', () => {
+        const redirects = read('static/_redirects')
+
+        expect(redirects).toMatch(/^\/booking\s+\/book\s+301$/m)
+        expect(redirects).toMatch(/^\/blog\s+\/blogs\s+301$/m)
+    })
+})
