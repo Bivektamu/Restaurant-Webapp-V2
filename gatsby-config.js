@@ -33,13 +33,7 @@ module.exports = {
         {
             resolve: `gatsby-plugin-sitemap`,
             options: {
-                excludes: [
-                    `/dev-404-page`,
-                    `/404`,
-                    `/404.html`,
-                    `/page-2`,
-                    `/using-typescript`,
-                ],
+                excludes: [`/dev-404-page`, `/404`, `/404.html`],
             },
         },
         `gatsby-plugin-sass`,

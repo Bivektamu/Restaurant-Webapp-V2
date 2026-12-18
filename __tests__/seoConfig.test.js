@@ -25,12 +25,7 @@ describe('SEO configuration', () => {
 
         expect(plugin).toBeDefined()
         expect(plugin.options.excludes).toEqual(
-            expect.arrayContaining([
-                '/404',
-                '/dev-404-page',
-                '/page-2',
-                '/using-typescript',
-            ])
+            expect.arrayContaining(['/404', '/dev-404-page'])
         )
     })
 

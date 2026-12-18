@@ -2,6 +2,3 @@ node_modules/
 .cache/
 public/
 coverage/
-
-# Leftover starter page without a tsconfig; removed by DEAD-04.
-src/pages/using-typescript.tsx
