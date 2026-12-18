@@ -1,16 +1,49 @@
 import React, { useState } from 'react'
 
-function ContactForm() {
-    const [formData, setFormData] = useState({
-        name: '',
-        email: '',
-        phone: '',
-    })
+const emptyForm = {
+    name: '',
+    email: '',
+    phone: '',
+    message: '',
+}
 
-    const { name, email, phone } = formData
+function ContactForm() {
+    const [formData, setFormData] = useState(emptyForm)
+    const [isSubmitting, setIsSubmitting] = useState(false)
+    const [status, setStatus] = useState(null)
+
+    const { name, email, phone, message } = formData
 
     const onChange = e =>
         setFormData({ ...formData, [e.target.name]: e.target.value })
+
+    const onSubmit = e => {
+        e.preventDefault()
+
+        if (isSubmitting) return
+
+        setIsSubmitting(true)
+        setStatus(null)
+
+        fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({
+                'form-name': 'contactForm',
+                'bot-field': '',
+                ...formData,
+            }).toString(),
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`Submission failed (${response.status})`)
+                }
+                setFormData(emptyForm)
+                setStatus('success')
+            })
+            .catch(() => setStatus('error'))
+            .finally(() => setIsSubmitting(false))
+    }
 
     return (
         <section id='contact-form'>
@@ -22,6 +55,7 @@ function ContactForm() {
                     netlify-honeypot='bot-field'
                     data-netlify='true'
                     name='contactForm'
+                    onSubmit={onSubmit}
                 >
                     <input type='hidden' name='form-name' value='contactForm' />
                     <p hidden>
@@ -37,7 +71,7 @@ function ContactForm() {
                             type='text'
                             name='name'
                             value={name}
-                            onChange={e => onChange(e)}
+                            onChange={onChange}
                         />
                     </div>
 
@@ -45,10 +79,10 @@ function ContactForm() {
                         <label htmlFor='email'>email</label>
                         <input
                             required
-                            type='text'
+                            type='email'
                             name='email'
                             value={email}
-                            onChange={e => onChange(e)}
+                            onChange={onChange}
                         />
                     </div>
 
@@ -56,22 +90,40 @@ function ContactForm() {
                         <label htmlFor='phone'>phone</label>
                         <input
                             required
-                            type='phone'
+                            type='tel'
                             name='phone'
                             value={phone}
-                            onChange={e => onChange(e)}
+                            onChange={onChange}
                         />
                     </div>
 
                     <div className='wrapper'>
                         <label htmlFor='mesage'>Message</label>
-                        <textarea name='message'></textarea>
+                        <textarea
+                            name='message'
+                            value={message}
+                            onChange={onChange}
+                        ></textarea>
                     </div>
+
+                    {status === 'success' && (
+                        <p role='status'>
+                            Thanks for reaching out — we will get back to you
+                            soon.
+                        </p>
+                    )}
+                    {status === 'error' && (
+                        <p role='alert'>
+                            Sorry, your message could not be sent. Please try
+                            again.
+                        </p>
+                    )}
 
                     <input
                         type='submit'
                         className='button submit'
-                        value='Submit'
+                        value={isSubmitting ? 'Sending...' : 'Submit'}
+                        disabled={isSubmitting}
                     />
                 </form>
             </div>
