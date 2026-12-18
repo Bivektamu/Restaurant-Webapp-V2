@@ -2,6 +2,43 @@ import React from 'react'
 import { GatsbyImage } from 'gatsby-plugin-image'
 import { Link } from 'gatsby'
 
+const httpSocialLink = (href, label, icon) => {
+    if (typeof href !== 'string' || !href.trim()) return null
+
+    try {
+        const url = new URL(href.trim())
+        if (url.protocol !== 'http:' && url.protocol !== 'https:') return null
+    } catch {
+        return null
+    }
+
+    return { href: href.trim(), label, icon }
+}
+
+const getSocialLinks = ({
+    facebookPage,
+    twitterPage,
+    instagramPage,
+    skypeId,
+}) => {
+    const links = [
+        httpSocialLink(facebookPage, 'Facebook', 'fab fa-facebook-f'),
+        httpSocialLink(twitterPage, 'Twitter', 'fab fa-twitter'),
+        httpSocialLink(instagramPage, 'Instagram', 'fab fa-instagram'),
+    ].filter(Boolean)
+
+    const skype = typeof skypeId === 'string' ? skypeId.trim() : ''
+    if (skype) {
+        links.push({
+            href: `skype:${encodeURIComponent(skype)}?chat`,
+            label: 'Skype',
+            icon: 'fab fa-skype',
+        })
+    }
+
+    return links
+}
+
 function Card({ slug, items }) {
     const cards = items.map(item => {
         const { id, menuName, featuredImage, description } = item.node
@@ -30,40 +67,38 @@ function Card({ slug, items }) {
             cardTitle = name
             cardInfo = jobTitle
 
-            socialLinks = (
-                <>
+            const links = getSocialLinks({
+                facebookPage,
+                twitterPage,
+                instagramPage,
+                skypeId,
+            })
+
+            if (links.length > 0) {
+                socialLinks = (
                     <div className='social-links'>
-                        <a
-                            href={facebookPage}
-                            target='_blank'
-                            rel='noopener noreferrer'
-                        >
-                            <i className='fab fa-facebook-f'></i>
-                        </a>
-                        <a
-                            href={twitterPage}
-                            target='_blank'
-                            rel='noopener noreferrer'
-                        >
-                            <i className='fab fa-twitter'></i>
-                        </a>
-                        <a
-                            href={instagramPage}
-                            target='_blank'
-                            rel='noopener noreferrer'
-                        >
-                            <i className='fab fa-instagram'></i>
-                        </a>
-                        <a
-                            href={skypeId}
-                            target='_blank'
-                            rel='noopener noreferrer'
-                        >
-                            <i className='fab fa-skype'></i>
-                        </a>
+                        {links.map(({ href, label, icon }) => (
+                            <a
+                                key={label}
+                                href={href}
+                                aria-label={label}
+                                target={
+                                    href.startsWith('http')
+                                        ? '_blank'
+                                        : undefined
+                                }
+                                rel={
+                                    href.startsWith('http')
+                                        ? 'noopener noreferrer'
+                                        : undefined
+                                }
+                            >
+                                <i className={icon} aria-hidden='true'></i>
+                            </a>
+                        ))}
                     </div>
-                </>
-            )
+                )
+            }
         }
 
         return (

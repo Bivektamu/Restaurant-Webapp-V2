@@ -84,6 +84,100 @@ describe('Card', () => {
         ).toBeInTheDocument()
     })
 
+    it('renders valid social URLs and turns skypeId into a skype link', () => {
+        render(
+            <Card
+                slug='chefs'
+                items={[
+                    {
+                        node: {
+                            id: 'chef-1',
+                            featuredImage,
+                            name: 'Asha',
+                            jobTitle: 'Head Chef',
+                            facebookPage: 'https://facebook.com/asha',
+                            twitterPage: 'https://twitter.com/asha',
+                            instagramPage: 'https://instagram.com/asha',
+                            skypeId: 'asha.skype',
+                        },
+                    },
+                ]}
+            />
+        )
+
+        expect(screen.getByRole('link', { name: 'Facebook' })).toHaveAttribute(
+            'href',
+            'https://facebook.com/asha'
+        )
+        expect(screen.getByRole('link', { name: 'Twitter' })).toHaveAttribute(
+            'href',
+            'https://twitter.com/asha'
+        )
+        expect(screen.getByRole('link', { name: 'Instagram' })).toHaveAttribute(
+            'href',
+            'https://instagram.com/asha'
+        )
+        expect(screen.getByRole('link', { name: 'Skype' })).toHaveAttribute(
+            'href',
+            'skype:asha.skype?chat'
+        )
+    })
+
+    it('omits null, empty or invalid social links', () => {
+        const { container } = render(
+            <Card
+                slug='chefs'
+                items={[
+                    {
+                        node: {
+                            id: 'chef-1',
+                            featuredImage,
+                            name: 'Asha',
+                            jobTitle: 'Head Chef',
+                            facebookPage: null,
+                            twitterPage: '',
+                            instagramPage: 'not-a-url',
+                            skypeId: null,
+                        },
+                    },
+                ]}
+            />
+        )
+
+        expect(
+            screen.getByRole('heading', { name: 'Asha' })
+        ).toBeInTheDocument()
+        expect(screen.queryByRole('link')).not.toBeInTheDocument()
+        expect(container.querySelector('.social-links')).toBeNull()
+    })
+
+    it('renders only the valid social links when some are missing', () => {
+        render(
+            <Card
+                slug='chefs'
+                items={[
+                    {
+                        node: {
+                            id: 'chef-1',
+                            featuredImage,
+                            name: 'Asha',
+                            jobTitle: 'Head Chef',
+                            facebookPage: 'https://facebook.com/asha',
+                            twitterPage: null,
+                            instagramPage: 'javascript:alert(1)',
+                            skypeId: '  ',
+                        },
+                    },
+                ]}
+            />
+        )
+
+        const links = screen.getAllByRole('link')
+        expect(links).toHaveLength(1)
+        expect(links[0]).toHaveAttribute('href', 'https://facebook.com/asha')
+        expect(links[0]).toHaveAttribute('aria-label', 'Facebook')
+    })
+
     it('renders each chef card with its own title and social links', () => {
         const chef = (id, name, jobTitle, handle) => ({
             node: {
