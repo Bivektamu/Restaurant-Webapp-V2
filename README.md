@@ -69,6 +69,19 @@ pnpm develop
 
 The site should now be running at http://localhost:8000.
 
+### Environment variables
+
+Copy `.env.example` to `.env` and fill in your Contentful credentials before
+building or developing:
+
+```bash
+cp .env.example .env
+```
+
+`CONTENTFUL_SPACE_ID` and `CONTENTFUL_ACCESS_TOKEN` are read at build time by
+`gatsby-source-contentful`. On Netlify, set the same two variables in the
+site's environment settings.
+
 ---
 
 ## 🧪 Quality gate

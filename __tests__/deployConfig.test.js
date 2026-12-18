@@ -51,3 +51,22 @@ describe('Netlify headers and redirects', () => {
         expect(redirects).toMatch(/^\/blog\s+\/blogs\s+301$/m)
     })
 })
+
+describe('Environment documentation', () => {
+    it('ships a committed .env.example with the Contentful variables', () => {
+        const example = read('.env.example')
+        const gitignore = read('.gitignore')
+
+        expect(example).toMatch(/^CONTENTFUL_SPACE_ID=/m)
+        expect(example).toMatch(/^CONTENTFUL_ACCESS_TOKEN=/m)
+        expect(gitignore).toMatch(/^!\.env\.example$/m)
+    })
+
+    it('documents environment setup in the README', () => {
+        const readme = read('README.md')
+
+        expect(readme).toContain('.env.example')
+        expect(readme).toContain('CONTENTFUL_SPACE_ID')
+        expect(readme).toContain('CONTENTFUL_ACCESS_TOKEN')
+    })
+})
