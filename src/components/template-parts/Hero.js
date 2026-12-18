@@ -1,36 +1,13 @@
 import React from 'react'
-import { useStaticQuery, graphql } from 'gatsby'
 import { Link } from 'gatsby'
 import { StaticImage } from 'gatsby-plugin-image'
 
 import Carousel from './Carousel'
 
-const Hero = ({ slug }) => {
-    const data = useStaticQuery(graphql`
-        query MyQuery {
-            allContentfulHero {
-                edges {
-                    node {
-                        slug
-                        title
-                        content {
-                            content
-                        }
-                        heroSlider {
-                            id
-                            gatsbyImageData
-                        }
-                    }
-                }
-            }
-        }
-    `)
-    const hero = data.allContentfulHero?.edges?.find(
-        item => item.node?.slug === slug
-    )
+const Hero = ({ slug, hero }) => {
     if (!hero) return null
 
-    const { title, content, heroSlider } = hero.node
+    const { title, content, heroSlider } = hero
 
     return (
         <section className='hero-banner'>

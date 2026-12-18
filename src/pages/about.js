@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { graphql } from 'gatsby'
 // import { Link } from "gatsby"
 // import { StaticImage } from "gatsby-plugin-image"
 
@@ -10,10 +11,10 @@ import Chefs from '../components/template-parts/Chefs'
 import Reservation from '../components/layout/Reservation'
 import Testimonials from '../components/template-parts/Testimonials'
 
-const About = () => {
+const About = ({ data }) => {
     return (
         <Layout>
-            <Hero slug='page-about' />
+            <Hero slug='page-about' hero={data?.hero} />
             <Chefs />
             <Testimonials />
             <Reservation />
@@ -31,3 +32,19 @@ export function Head() {
         />
     )
 }
+
+export const query = graphql`
+    query {
+        hero: contentfulHero(slug: { eq: "page-about" }) {
+            slug
+            title
+            content {
+                content
+            }
+            heroSlider {
+                id
+                gatsbyImageData
+            }
+        }
+    }
+`

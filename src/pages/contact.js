@@ -1,13 +1,14 @@
 import React from 'react'
+import { graphql } from 'gatsby'
 import Layout from '../components/layout'
 import SEO from '../components/seo'
 import Hero from '../components/template-parts/Hero'
 import ContactForm from '../components/template-parts/ContactForm'
 
-function contact() {
+function contact({ data }) {
     return (
         <Layout>
-            <Hero slug='page-contact' />
+            <Hero slug='page-contact' hero={data?.hero} />
             <ContactForm />
         </Layout>
     )
@@ -24,3 +25,19 @@ export function Head() {
         />
     )
 }
+
+export const query = graphql`
+    query {
+        hero: contentfulHero(slug: { eq: "page-contact" }) {
+            slug
+            title
+            content {
+                content
+            }
+            heroSlider {
+                id
+                gatsbyImageData
+            }
+        }
+    }
+`

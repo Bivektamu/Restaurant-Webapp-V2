@@ -9,10 +9,10 @@ import Reservation from '../components/layout/Reservation'
 import Hero from '../components/template-parts/Hero'
 import Card from '../components/layout/Card'
 
-const Blogs = ({ data: { blogs } }) => {
+const Blogs = ({ data: { blogs, hero } }) => {
     return (
         <Layout>
-            <Hero slug='page-blogs' />
+            <Hero slug='page-blogs' hero={hero} />
             <section id='blog'>
                 <h2 className='heading'>Recent Blogs</h2>
                 <Card slug='recent-news' items={blogs.edges} />
@@ -35,6 +35,17 @@ export function Head() {
 
 export const query = graphql`
     query {
+        hero: contentfulHero(slug: { eq: "page-blogs" }) {
+            slug
+            title
+            content {
+                content
+            }
+            heroSlider {
+                id
+                gatsbyImageData
+            }
+        }
         blogs: allContentfulPost {
             edges {
                 node {

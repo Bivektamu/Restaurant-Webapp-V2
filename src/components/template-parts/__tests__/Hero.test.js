@@ -1,6 +1,5 @@
 import React from 'react'
 import { render, screen } from '@testing-library/react'
-import { useStaticQuery } from 'gatsby'
 
 import Hero from '../Hero'
 
@@ -10,58 +9,38 @@ jest.mock('react-slick', () => ({
         require('react').createElement('div', null, children),
 }))
 
-const heroEdges = [
-    {
-        node: {
-            slug: 'page-home',
-            title: 'Home Hero',
-            content: { content: 'Welcome to the restaurant' },
-            heroSlider: [
-                {
-                    id: 'slide-1',
-                    gatsbyImageData: {
-                        layout: 'fixed',
-                        width: 100,
-                        height: 100,
-                        images: {},
-                    },
-                },
-            ],
+const homeHero = {
+    slug: 'page-home',
+    title: 'Home Hero',
+    content: { content: 'Welcome to the restaurant' },
+    heroSlider: [
+        {
+            id: 'slide-1',
+            gatsbyImageData: {
+                layout: 'fixed',
+                width: 100,
+                height: 100,
+                images: {},
+            },
         },
-    },
-]
+    ],
+}
 
 describe('Hero', () => {
-    beforeEach(() => {
-        useStaticQuery.mockReset()
-    })
-
-    it('renders nothing when no hero matches the slug', () => {
-        useStaticQuery.mockReturnValue({
-            allContentfulHero: { edges: heroEdges },
-        })
-
-        const { container } = render(<Hero slug='page-missing' />)
+    it('renders nothing when no hero is passed', () => {
+        const { container } = render(<Hero slug='page-missing' hero={null} />)
 
         expect(container).toBeEmptyDOMElement()
     })
 
-    it('renders nothing when the hero collection is empty', () => {
-        useStaticQuery.mockReturnValue({
-            allContentfulHero: { edges: [] },
-        })
-
-        const { container } = render(<Hero slug='page-home' />)
+    it('renders nothing when the hero data is undefined', () => {
+        const { container } = render(<Hero slug='page-home' hero={undefined} />)
 
         expect(container).toBeEmptyDOMElement()
     })
 
-    it('renders the matching hero with the home CTA', () => {
-        useStaticQuery.mockReturnValue({
-            allContentfulHero: { edges: heroEdges },
-        })
-
-        render(<Hero slug='page-home' />)
+    it('renders the page hero with the home CTA', () => {
+        render(<Hero slug='page-home' hero={homeHero} />)
 
         expect(
             screen.getByRole('heading', { name: 'Home Hero' })
@@ -75,21 +54,13 @@ describe('Hero', () => {
         )
     })
 
-    it('renders the matching hero without the CTA or slider when fields are missing', () => {
-        useStaticQuery.mockReturnValue({
-            allContentfulHero: {
-                edges: [
-                    {
-                        node: {
-                            slug: 'page-about',
-                            title: 'About Hero',
-                        },
-                    },
-                ],
-            },
-        })
-
-        render(<Hero slug='page-about' />)
+    it('renders a non-home hero without the CTA or slider when fields are missing', () => {
+        render(
+            <Hero
+                slug='page-about'
+                hero={{ slug: 'page-about', title: 'About Hero' }}
+            />
+        )
 
         expect(
             screen.getByRole('heading', { name: 'About Hero' })
