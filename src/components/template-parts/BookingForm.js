@@ -60,8 +60,9 @@ function BookingForm() {
                     </label>
                 </p>
                 <div className='wrapper '>
-                    <label htmlFor='Name'>Name</label>
+                    <label htmlFor='book-name'>Name</label>
                     <input
+                        id='book-name'
                         required
                         type='text'
                         name='name'
@@ -71,10 +72,11 @@ function BookingForm() {
                 </div>
 
                 <div className='wrapper'>
-                    <label htmlFor='email'>email</label>
+                    <label htmlFor='book-email'>email</label>
                     <input
+                        id='book-email'
                         required
-                        type='text'
+                        type='email'
                         name='email'
                         value={email}
                         onChange={e => onChange(e)}
@@ -82,10 +84,11 @@ function BookingForm() {
                 </div>
 
                 <div className='wrapper'>
-                    <label htmlFor='phone'>phone</label>
+                    <label htmlFor='book-phone'>phone</label>
                     <input
+                        id='book-phone'
                         required
-                        type='phone'
+                        type='tel'
                         name='phone'
                         value={phone}
                         onChange={e => onChange(e)}
@@ -93,8 +96,9 @@ function BookingForm() {
                 </div>
 
                 <div className='wrapper'>
-                    <label htmlFor='date'>Pick date</label>
+                    <label htmlFor='book-date'>Pick date</label>
                     <input
+                        id='book-date'
                         required
                         type='date'
                         name='date'
@@ -104,8 +108,9 @@ function BookingForm() {
                 </div>
 
                 <div className='wrapper'>
-                    <label htmlFor='time'>pick time</label>
+                    <label htmlFor='book-time'>pick time</label>
                     <select
+                        id='book-time'
                         required
                         name='time'
                         value={time}
@@ -123,8 +128,9 @@ function BookingForm() {
                     </select>
                 </div>
                 <div className='wrapper'>
-                    <label htmlFor='person'>person</label>
+                    <label htmlFor='book-person'>person</label>
                     <select
+                        id='book-person'
                         required
                         name='person'
                         value={person}

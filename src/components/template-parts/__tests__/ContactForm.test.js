@@ -46,6 +46,24 @@ describe('ContactForm', () => {
         ).not.toBeNull()
     })
 
+    it('associates every visible label with its control', () => {
+        render(<ContactForm />)
+
+        expect(screen.getByLabelText('Name')).toHaveAttribute('name', 'name')
+        expect(screen.getByLabelText(/^email$/i)).toHaveAttribute(
+            'name',
+            'email'
+        )
+        expect(screen.getByLabelText(/^phone$/i)).toHaveAttribute(
+            'name',
+            'phone'
+        )
+        expect(screen.getByLabelText('Message')).toHaveAttribute(
+            'name',
+            'message'
+        )
+    })
+
     it('uses valid input types and keeps fields controlled', () => {
         const { container } = render(<ContactForm />)
 

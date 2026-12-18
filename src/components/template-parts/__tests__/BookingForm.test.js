@@ -19,6 +19,24 @@ describe('BookingForm', () => {
         }
     })
 
+    it('associates every visible label with its control and uses valid input types', () => {
+        render(<BookingForm />)
+
+        const name = screen.getByLabelText('Name')
+        const email = screen.getByLabelText(/^email$/i)
+        const phone = screen.getByLabelText(/^phone$/i)
+        const date = screen.getByLabelText(/pick date/i)
+        const time = screen.getByLabelText(/pick time/i)
+        const person = screen.getByLabelText(/^person$/i)
+
+        expect(name).toHaveAttribute('name', 'name')
+        expect(email).toHaveAttribute('type', 'email')
+        expect(phone).toHaveAttribute('type', 'tel')
+        expect(date).toHaveAttribute('type', 'date')
+        expect(time.tagName).toBe('SELECT')
+        expect(person.tagName).toBe('SELECT')
+    })
+
     it('prevents native submit and disables the button while sending', async () => {
         let resolveFetch
 

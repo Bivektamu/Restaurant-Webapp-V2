@@ -65,8 +65,9 @@ function ContactForm() {
                         </label>
                     </p>
                     <div className='wrapper '>
-                        <label htmlFor='Name'>Name</label>
+                        <label htmlFor='contact-name'>Name</label>
                         <input
+                            id='contact-name'
                             required
                             type='text'
                             name='name'
@@ -76,8 +77,9 @@ function ContactForm() {
                     </div>
 
                     <div className='wrapper'>
-                        <label htmlFor='email'>email</label>
+                        <label htmlFor='contact-email'>email</label>
                         <input
+                            id='contact-email'
                             required
                             type='email'
                             name='email'
@@ -87,8 +89,9 @@ function ContactForm() {
                     </div>
 
                     <div className='wrapper'>
-                        <label htmlFor='phone'>phone</label>
+                        <label htmlFor='contact-phone'>phone</label>
                         <input
+                            id='contact-phone'
                             required
                             type='tel'
                             name='phone'
@@ -98,8 +101,9 @@ function ContactForm() {
                     </div>
 
                     <div className='wrapper'>
-                        <label htmlFor='mesage'>Message</label>
+                        <label htmlFor='contact-message'>Message</label>
                         <textarea
+                            id='contact-message'
                             name='message'
                             value={message}
                             onChange={onChange}
