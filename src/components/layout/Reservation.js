@@ -30,8 +30,8 @@ function Reservation() {
         <div className='wrapper'>
             <h3>{title}</h3>
             <h2 className='heading'>{heading}</h2>
-            <Link to='/book'>
-                <button className='button'>Book Table</button>
+            <Link className='button' to='/book'>
+                Book Table
             </Link>
         </div>
     )
