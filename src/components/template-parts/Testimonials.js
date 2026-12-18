@@ -89,7 +89,7 @@ const Testimonials = () => {
             <div className='wrapper'>
                 <h5 className='small-heading'>{title && title}</h5>
                 <h2 className='heading'>{heading && heading}</h2>
-                <Slider {...settings}>{testimonials_Slides}</Slider>;
+                <Slider {...settings}>{testimonials_Slides}</Slider>
             </div>
         </section>
     )
