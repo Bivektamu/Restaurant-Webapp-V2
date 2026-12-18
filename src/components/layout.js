@@ -16,7 +16,7 @@ import './../main.scss'
 const Layout = ({ children }) => {
     return (
         <>
-            <Header siteTitle={`Title`} />
+            <Header />
 
             <main id='main'>{children}</main>
             <Footer />
