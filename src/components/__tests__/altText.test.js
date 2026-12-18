@@ -8,12 +8,7 @@ import Blog from '../template-parts/Blog'
 jest.mock('../layout', () => ({
     __esModule: true,
     default: ({ children }) =>
-        require('react').createElement(
-            'div',
-            null,
-            require('react').createElement('a', { id: 'blog-link' }),
-            children
-        ),
+        require('react').createElement('div', null, children),
 }))
 
 jest.mock('../seo', () => () => null)

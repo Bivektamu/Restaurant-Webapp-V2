@@ -35,12 +35,7 @@ jest.mock('../seo', () => () => null)
 jest.mock('../layout', () => ({
     __esModule: true,
     default: ({ children }) =>
-        require('react').createElement(
-            'div',
-            null,
-            require('react').createElement('a', { id: 'blog-link' }),
-            children
-        ),
+        require('react').createElement('div', null, children),
 }))
 
 describe('missing featured images degrade gracefully', () => {

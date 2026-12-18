@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import { graphql } from 'gatsby'
 import { Link } from 'gatsby'
 import { GatsbyImage } from 'gatsby-plugin-image'
@@ -8,11 +8,6 @@ import Layout from '../layout'
 import SEO from '../seo'
 
 const Blog = ({ data: { blog } }) => {
-    useEffect(() => {
-        const blogLink = document.getElementById('blog-link')
-        blogLink.classList.add('active')
-    }, [])
-
     const { title, featuredImage, content } = blog
 
     if (content) {

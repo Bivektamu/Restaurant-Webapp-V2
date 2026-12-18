@@ -91,9 +91,9 @@ const Header = () => {
 
                         <li className='nav-item'>
                             <Link
-                                id='blog-link'
                                 className='nav-link'
                                 activeClassName='active'
+                                partiallyActive
                                 to='/blogs'
                                 onClick={closeNav}
                             >

@@ -38,4 +38,11 @@ describe('Header navigation toggle', () => {
         expect(toggle).toHaveAttribute('aria-expanded', 'false')
         expect(header).not.toHaveClass('active_nav')
     })
+
+    it('marks the Blogs link as partially active for post routes', () => {
+        render(<Header />)
+
+        const blogsLink = screen.getByRole('link', { name: /^Blogs$/i })
+        expect(blogsLink).toHaveAttribute('data-partially-active', 'true')
+    })
 })
