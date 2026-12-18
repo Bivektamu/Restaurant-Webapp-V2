@@ -14,11 +14,6 @@ import Reservation from '../components/layout/Reservation'
 const Home = () => {
     return (
         <Layout>
-            <SEO
-                title='Home'
-                description='Welcome to our restaurant — explore our menu, book a table, and read the latest news from our kitchen.'
-                pathname='/'
-            />
             <Hero slug='page-home' />
             <Popular />
             <Offer />
@@ -28,3 +23,13 @@ const Home = () => {
     )
 }
 export default Home
+
+export function Head() {
+    return (
+        <SEO
+            title='Home'
+            description='Welcome to our restaurant — explore our menu, book a table, and read the latest news from our kitchen.'
+            pathname='/'
+        />
+    )
+}

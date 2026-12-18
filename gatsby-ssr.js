@@ -12,7 +12,11 @@ const FONT_STYLESHEETS = [
     'https://fonts.googleapis.com/css?family=Josefin+Sans:200,200i,300,300i,400,400i,500,500i,600,600i,700&display=swap',
 ]
 
-export const onRenderBody = ({ setHeadComponents }) => {
+export const onRenderBody = ({ setHeadComponents, setHtmlAttributes }) => {
+    if (setHtmlAttributes) {
+        setHtmlAttributes({ lang: 'en' })
+    }
+
     setHeadComponents([
         <link
             key='preconnect-google-fonts'

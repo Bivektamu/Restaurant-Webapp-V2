@@ -13,7 +13,7 @@ const Blog = ({ data: { blog } }) => {
         blogLink.classList.add('active')
     }, [])
 
-    const { title, featuredImage, content, slug } = blog
+    const { title, featuredImage, content } = blog
 
     if (content) {
         const Bold = ({ children }) => <span className='bold'>{children}</span>
@@ -66,11 +66,6 @@ const Blog = ({ data: { blog } }) => {
 
     return (
         <Layout>
-            <SEO
-                title={title}
-                description={`${title} — stories and updates from our restaurant blog.`}
-                pathname={slug ? `/blogs/${slug}` : ``}
-            />
             <section id='blog-details'>
                 <Link className='back' to='/blogs'>
                     &lt;&nbsp;Back to Blogs
@@ -90,6 +85,18 @@ const Blog = ({ data: { blog } }) => {
 }
 
 export default Blog
+
+export function Head({ data }) {
+    const blog = data?.blog
+    const title = blog?.title
+    return (
+        <SEO
+            title={title}
+            description={`${title} — stories and updates from our restaurant blog.`}
+            pathname={blog?.slug ? `/blogs/${blog.slug}` : ``}
+        />
+    )
+}
 
 export const query = graphql`
     query($slug: String!) {

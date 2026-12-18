@@ -12,11 +12,6 @@ import Card from '../components/layout/Card'
 const Blogs = ({ data: { blogs } }) => {
     return (
         <Layout>
-            <SEO
-                title='Blogs'
-                description='Read the latest news, stories, and updates from our restaurant kitchen.'
-                pathname='/blogs'
-            />
             <Hero slug='page-blogs' />
             <section id='blog'>
                 <h2 className='heading'>Recent Blogs</h2>
@@ -27,6 +22,16 @@ const Blogs = ({ data: { blogs } }) => {
     )
 }
 export default Blogs
+
+export function Head() {
+    return (
+        <SEO
+            title='Blogs'
+            description='Read the latest news, stories, and updates from our restaurant kitchen.'
+            pathname='/blogs'
+        />
+    )
+}
 
 export const query = graphql`
     query {

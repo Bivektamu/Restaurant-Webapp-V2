@@ -7,7 +7,6 @@
 
 import * as React from 'react'
 import PropTypes from 'prop-types'
-import { Helmet } from 'react-helmet'
 import { useStaticQuery, graphql } from 'gatsby'
 
 function normalizePathname(pathname) {
@@ -22,7 +21,7 @@ function normalizePathname(pathname) {
     return withLeadingSlash.replace(/\/+$/, '') || '/'
 }
 
-function SEO({ description, lang, meta, title, pathname }) {
+function SEO({ description = '', meta = [], title, pathname = '' }) {
     const { site } = useStaticQuery(
         graphql`
             query {
@@ -101,37 +100,21 @@ function SEO({ description, lang, meta, title, pathname }) {
     }
 
     return (
-        <Helmet
-            htmlAttributes={{
-                lang,
-            }}
-            title={title}
-            titleTemplate={defaultTitle ? `%s | ${defaultTitle}` : null}
-            meta={metaTags.concat(meta)}
-            link={
-                canonicalUrl
-                    ? [
-                          {
-                              rel: `canonical`,
-                              href: canonicalUrl,
-                          },
-                      ]
-                    : []
-            }
-        />
+        <>
+            <title>{defaultTitle ? `${title} | ${defaultTitle}` : title}</title>
+            {metaTags.map((tag, index) => (
+                <meta key={`${tag.property || tag.name}-${index}`} {...tag} />
+            ))}
+            {meta.map((tag, index) => (
+                <meta key={`custom-${index}`} {...tag} />
+            ))}
+            {canonicalUrl && <link rel='canonical' href={canonicalUrl} />}
+        </>
     )
-}
-
-SEO.defaultProps = {
-    lang: `en`,
-    meta: [],
-    description: ``,
-    pathname: ``,
 }
 
 SEO.propTypes = {
     description: PropTypes.string,
-    lang: PropTypes.string,
     meta: PropTypes.arrayOf(PropTypes.object),
     title: PropTypes.string.isRequired,
     pathname: PropTypes.string,

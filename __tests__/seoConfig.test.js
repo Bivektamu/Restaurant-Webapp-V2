@@ -29,6 +29,14 @@ describe('SEO configuration', () => {
         )
     })
 
+    it('does not rely on deprecated react-helmet', () => {
+        expect(config.plugins).not.toContain('gatsby-plugin-react-helmet')
+        expect(pkg.dependencies).not.toHaveProperty(
+            'gatsby-plugin-react-helmet'
+        )
+        expect(pkg.dependencies).not.toHaveProperty('react-helmet')
+    })
+
     it('ships robots.txt pointing at the generated sitemap index', () => {
         const robots = fs.readFileSync(
             path.join(__dirname, '..', 'static', 'robots.txt'),

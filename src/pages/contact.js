@@ -7,11 +7,6 @@ import ContactForm from '../components/template-parts/ContactForm'
 function contact() {
     return (
         <Layout>
-            <SEO
-                title='Contact Us'
-                description='Get in touch with us for questions, feedback, or reservation enquiries.'
-                pathname='/contact'
-            />
             <Hero slug='page-contact' />
             <ContactForm />
         </Layout>
@@ -19,3 +14,13 @@ function contact() {
 }
 
 export default contact
+
+export function Head() {
+    return (
+        <SEO
+            title='Contact Us'
+            description='Get in touch with us for questions, feedback, or reservation enquiries.'
+            pathname='/contact'
+        />
+    )
+}

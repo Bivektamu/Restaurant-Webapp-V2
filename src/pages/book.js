@@ -11,14 +11,19 @@ import Hero from '../components/template-parts/Hero'
 const Book = () => {
     return (
         <Layout>
-            <SEO
-                title='Book a Table'
-                description='Reserve your table online for an unforgettable dining experience.'
-                pathname='/book'
-            />
             <Hero slug='page-book' />
             <BookingForm />
         </Layout>
     )
 }
 export default Book
+
+export function Head() {
+    return (
+        <SEO
+            title='Book a Table'
+            description='Reserve your table online for an unforgettable dining experience.'
+            pathname='/book'
+        />
+    )
+}

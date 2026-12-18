@@ -13,11 +13,6 @@ import Testimonials from '../components/template-parts/Testimonials'
 const About = () => {
     return (
         <Layout>
-            <SEO
-                title='About Us'
-                description='Meet our chefs and discover the story and people behind our restaurant.'
-                pathname='/about'
-            />
             <Hero slug='page-about' />
             <Chefs />
             <Testimonials />
@@ -26,3 +21,13 @@ const About = () => {
     )
 }
 export default About
+
+export function Head() {
+    return (
+        <SEO
+            title='About Us'
+            description='Meet our chefs and discover the story and people behind our restaurant.'
+            pathname='/about'
+        />
+    )
+}

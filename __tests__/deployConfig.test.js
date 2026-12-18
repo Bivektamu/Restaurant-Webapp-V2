@@ -75,11 +75,15 @@ describe('Font loading', () => {
     it('preconnects and links font stylesheets from the document head', () => {
         const { onRenderBody } = require('../gatsby-ssr')
         let head = []
+        const setHtmlAttributes = jest.fn()
         onRenderBody({
             setHeadComponents: components => {
                 head = components
             },
+            setHtmlAttributes,
         })
+
+        expect(setHtmlAttributes).toHaveBeenCalledWith({ lang: 'en' })
 
         const preconnects = head.filter(node => node.props.rel === 'preconnect')
         const stylesheets = head.filter(node => node.props.rel === 'stylesheet')

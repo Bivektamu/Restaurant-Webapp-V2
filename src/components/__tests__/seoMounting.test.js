@@ -1,23 +1,24 @@
 import React from 'react'
 import { render, screen } from '@testing-library/react'
 
-import Home from '../../pages/index'
-import About from '../../pages/about'
-import Blogs from '../../pages/blogs'
-import Book from '../../pages/book'
-import Contact from '../../pages/contact'
-import Menu from '../../pages/menu'
-import Blog from '../template-parts/Blog'
+import Home, { Head as HomeHead } from '../../pages/index'
+import About, { Head as AboutHead } from '../../pages/about'
+import Blogs, { Head as BlogsHead } from '../../pages/blogs'
+import Book, { Head as BookHead } from '../../pages/book'
+import Contact, { Head as ContactHead } from '../../pages/contact'
+import Menu, { Head as MenuHead } from '../../pages/menu'
+import { Head as BlogHead } from '../template-parts/Blog'
 
-// Keep page renders light: the sections below have their own tests and
-// useStaticQuery shapes that are irrelevant to metadata mounting.
-jest.mock('../layout', () => ({
+jest.mock('gbimage-bridge', () => ({
     __esModule: true,
-    default: ({ children }) =>
+    BgImage: ({ children, image, Tag, ...rest }) =>
         require('react').createElement(
-            'div',
-            null,
-            require('react').createElement('a', { id: 'blog-link' }),
+            'section',
+            {
+                ...rest,
+                'data-testid': 'background-image',
+                'data-image': String(Boolean(image)),
+            },
             children
         ),
 }))
@@ -33,22 +34,11 @@ jest.mock('../seo', () => ({
         }),
 }))
 
-jest.mock('../layout/Card', () => () => null)
-jest.mock('../layout/Offer', () => () => null)
-jest.mock('../layout/Reservation', () => () => null)
-jest.mock('../template-parts/Hero', () => () => null)
-jest.mock('../template-parts/Popular', () => () => null)
-jest.mock('../template-parts/RecentBlog', () => () => null)
-jest.mock('../template-parts/Menus', () => () => null)
-jest.mock('../template-parts/Chefs', () => () => null)
-jest.mock('../template-parts/Testimonials', () => () => null)
-jest.mock('../template-parts/BookingForm', () => () => null)
-jest.mock('../template-parts/ContactForm', () => () => null)
-
 const pages = [
     {
         route: '/',
         Component: Home,
+        Head: HomeHead,
         props: {},
         pathname: '/',
         title: 'Home',
@@ -58,6 +48,7 @@ const pages = [
     {
         route: '/about',
         Component: About,
+        Head: AboutHead,
         props: {},
         pathname: '/about',
         title: 'About Us',
@@ -67,6 +58,7 @@ const pages = [
     {
         route: '/blogs',
         Component: Blogs,
+        Head: BlogsHead,
         props: { data: { blogs: { edges: [] } } },
         pathname: '/blogs',
         title: 'Blogs',
@@ -76,6 +68,7 @@ const pages = [
     {
         route: '/book',
         Component: Book,
+        Head: BookHead,
         props: {},
         pathname: '/book',
         title: 'Book a Table',
@@ -85,6 +78,7 @@ const pages = [
     {
         route: '/contact',
         Component: Contact,
+        Head: ContactHead,
         props: {},
         pathname: '/contact',
         title: 'Contact Us',
@@ -94,6 +88,7 @@ const pages = [
     {
         route: '/menu',
         Component: Menu,
+        Head: MenuHead,
         props: {},
         pathname: '/menu',
         title: 'Menu',
@@ -104,9 +99,9 @@ const pages = [
 
 describe('SEO metadata mounting', () => {
     it.each(pages)(
-        '$route mounts SEO with its own title and description',
-        ({ Component, props, title, description, pathname }) => {
-            render(<Component {...props} />)
+        '$route exports Head with its own title and description',
+        ({ Head, props, title, description, pathname }) => {
+            render(<Head {...props} />)
 
             const seo = screen.getByTestId('seo')
             expect(seo).toHaveAttribute('data-title', title)
@@ -122,8 +117,8 @@ describe('SEO metadata mounting', () => {
         const titles = []
         const descriptions = []
 
-        pages.forEach(({ Component, props }) => {
-            const { unmount } = render(<Component {...props} />)
+        pages.forEach(({ Head, props }) => {
+            const { unmount } = render(<Head {...props} />)
             const seo = screen.getByTestId('seo')
             titles.push(seo.getAttribute('data-title'))
             descriptions.push(seo.getAttribute('data-description'))
@@ -136,7 +131,7 @@ describe('SEO metadata mounting', () => {
 
     it('uses the Contentful post title on the blog post template', () => {
         render(
-            <Blog
+            <BlogHead
                 data={{
                     blog: {
                         title: 'Kitchen Stories',
