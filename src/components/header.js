@@ -1,19 +1,21 @@
-import React, { useRef } from 'react'
+import React, { useState } from 'react'
 import PropTypes from 'prop-types'
 import { Link } from 'gatsby'
 import { StaticImage } from 'gatsby-plugin-image'
 
 const Header = () => {
-    const headerRef = useRef(null)
+    const [isNavOpen, setIsNavOpen] = useState(false)
 
-    const toggleNav = () => {
-        headerRef.current.classList.toggle('active_nav')
-    }
+    const toggleNav = () => setIsNavOpen(open => !open)
+    const closeNav = () => setIsNavOpen(false)
 
     return (
-        <header className='fixed-menu' id='header' ref={headerRef}>
+        <header
+            className={`fixed-menu${isNavOpen ? ' active_nav' : ''}`}
+            id='header'
+        >
             <div className='menu-header'>
-                <Link id='logo' to='/'>
+                <Link id='logo' to='/' onClick={closeNav}>
                     <StaticImage
                         src='../images/nav/logo.png'
                         alt='Restaurant Web App'
@@ -23,11 +25,18 @@ const Header = () => {
                 </Link>
             </div>
 
-            <button id='nav-toggle' onClick={e => toggleNav(e)}>
-                <span></span>
+            <button
+                id='nav-toggle'
+                type='button'
+                aria-label='Toggle navigation'
+                aria-expanded={isNavOpen}
+                aria-controls='primary-navigation'
+                onClick={toggleNav}
+            >
+                <span aria-hidden='true'></span>
             </button>
 
-            <div className='nav-wrapper'>
+            <div className='nav-wrapper' id='primary-navigation'>
                 <div className='navbar'>
                     <ul className='navbar-nav'>
                         <li className='nav-item'>
@@ -35,6 +44,7 @@ const Header = () => {
                                 className='nav-link'
                                 activeClassName='active'
                                 to='/'
+                                onClick={closeNav}
                             >
                                 <StaticImage
                                     src='../images/nav/nav-home.png'
@@ -51,6 +61,7 @@ const Header = () => {
                                 className='nav-link'
                                 activeClassName='active'
                                 to='/menu'
+                                onClick={closeNav}
                             >
                                 <StaticImage
                                     src='../images/nav/nav-menu.png'
@@ -67,6 +78,7 @@ const Header = () => {
                                 className='nav-link'
                                 activeClassName='active'
                                 to='/book'
+                                onClick={closeNav}
                             >
                                 <StaticImage
                                     src='../images/nav/nav-book.png'
@@ -84,6 +96,7 @@ const Header = () => {
                                 className='nav-link'
                                 activeClassName='active'
                                 to='/blogs'
+                                onClick={closeNav}
                             >
                                 <StaticImage
                                     src='../images/nav/nav-blog.png'
@@ -100,6 +113,7 @@ const Header = () => {
                                 className='nav-link'
                                 activeClassName='active'
                                 to='/about'
+                                onClick={closeNav}
                             >
                                 <StaticImage
                                     src='../images/nav/nav-about.png'
@@ -116,6 +130,7 @@ const Header = () => {
                                 className='nav-link'
                                 activeClassName='active'
                                 to='/contact'
+                                onClick={closeNav}
                             >
                                 <StaticImage
                                     src='../images/nav/nav-contact.png'
