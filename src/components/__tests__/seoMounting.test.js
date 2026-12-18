@@ -24,11 +24,12 @@ jest.mock('../layout', () => ({
 
 jest.mock('../seo', () => ({
     __esModule: true,
-    default: ({ title, description }) =>
+    default: ({ title, description, pathname }) =>
         require('react').createElement('div', {
             'data-testid': 'seo',
             'data-title': title,
             'data-description': description,
+            'data-pathname': pathname,
         }),
 }))
 
@@ -49,6 +50,7 @@ const pages = [
         route: '/',
         Component: Home,
         props: {},
+        pathname: '/',
         title: 'Home',
         description:
             'Welcome to our restaurant — explore our menu, book a table, and read the latest news from our kitchen.',
@@ -57,6 +59,7 @@ const pages = [
         route: '/about',
         Component: About,
         props: {},
+        pathname: '/about',
         title: 'About Us',
         description:
             'Meet our chefs and discover the story and people behind our restaurant.',
@@ -65,6 +68,7 @@ const pages = [
         route: '/blogs',
         Component: Blogs,
         props: { data: { blogs: { edges: [] } } },
+        pathname: '/blogs',
         title: 'Blogs',
         description:
             'Read the latest news, stories, and updates from our restaurant kitchen.',
@@ -73,6 +77,7 @@ const pages = [
         route: '/book',
         Component: Book,
         props: {},
+        pathname: '/book',
         title: 'Book a Table',
         description:
             'Reserve your table online for an unforgettable dining experience.',
@@ -81,6 +86,7 @@ const pages = [
         route: '/contact',
         Component: Contact,
         props: {},
+        pathname: '/contact',
         title: 'Contact Us',
         description:
             'Get in touch with us for questions, feedback, or reservation enquiries.',
@@ -89,6 +95,7 @@ const pages = [
         route: '/menu',
         Component: Menu,
         props: {},
+        pathname: '/menu',
         title: 'Menu',
         description:
             'Explore our menu of fresh, seasonal dishes prepared by our chefs.',
@@ -98,12 +105,13 @@ const pages = [
 describe('SEO metadata mounting', () => {
     it.each(pages)(
         '$route mounts SEO with its own title and description',
-        ({ Component, props, title, description }) => {
+        ({ Component, props, title, description, pathname }) => {
             render(<Component {...props} />)
 
             const seo = screen.getByTestId('seo')
             expect(seo).toHaveAttribute('data-title', title)
             expect(seo).toHaveAttribute('data-description', description)
+            expect(seo).toHaveAttribute('data-pathname', pathname)
             expect(seo.getAttribute('data-description')).not.toMatch(
                 /Gatsby|Kick off your next/
             )
@@ -132,6 +140,7 @@ describe('SEO metadata mounting', () => {
                 data={{
                     blog: {
                         title: 'Kitchen Stories',
+                        slug: 'kitchen-stories',
                         featuredImage: null,
                         content: null,
                     },
@@ -145,5 +154,6 @@ describe('SEO metadata mounting', () => {
             'data-description',
             'Kitchen Stories — stories and updates from our restaurant blog.'
         )
+        expect(seo).toHaveAttribute('data-pathname', '/blogs/kitchen-stories')
     })
 })

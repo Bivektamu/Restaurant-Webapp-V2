@@ -9,6 +9,7 @@ module.exports = {
         title: `Gatsby Default Starter`,
         description: `Kick off your next, great Gatsby project with this default starter. This barebones starter ships with the main Gatsby configuration files you might need.`,
         author: `@gatsbyjs`,
+        siteUrl: `https://restaurantapp.netlify.app`,
     },
     plugins: [
         {
@@ -29,6 +30,18 @@ module.exports = {
             },
         },
         `gatsby-plugin-react-helmet`,
+        {
+            resolve: `gatsby-plugin-sitemap`,
+            options: {
+                excludes: [
+                    `/dev-404-page`,
+                    `/404`,
+                    `/404.html`,
+                    `/page-2`,
+                    `/using-typescript`,
+                ],
+            },
+        },
         `gatsby-plugin-sass`,
         `gatsby-plugin-image`,
         {

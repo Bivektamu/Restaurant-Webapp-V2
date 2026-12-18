@@ -16,6 +16,7 @@ const About = () => {
             <SEO
                 title='About Us'
                 description='Meet our chefs and discover the story and people behind our restaurant.'
+                pathname='/about'
             />
             <Hero slug='page-about' />
             <Chefs />

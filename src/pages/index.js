@@ -17,6 +17,7 @@ const Home = () => {
             <SEO
                 title='Home'
                 description='Welcome to our restaurant — explore our menu, book a table, and read the latest news from our kitchen.'
+                pathname='/'
             />
             <Hero slug='page-home' />
             <Popular />

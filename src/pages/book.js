@@ -14,6 +14,7 @@ const Book = () => {
             <SEO
                 title='Book a Table'
                 description='Reserve your table online for an unforgettable dining experience.'
+                pathname='/book'
             />
             <Hero slug='page-book' />
             <BookingForm />

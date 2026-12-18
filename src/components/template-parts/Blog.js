@@ -13,7 +13,7 @@ const Blog = ({ data: { blog } }) => {
         blogLink.classList.add('active')
     }, [])
 
-    const { title, featuredImage, content } = blog
+    const { title, featuredImage, content, slug } = blog
 
     if (content) {
         const Bold = ({ children }) => <span className='bold'>{children}</span>
@@ -65,6 +65,7 @@ const Blog = ({ data: { blog } }) => {
             <SEO
                 title={title}
                 description={`${title} — stories and updates from our restaurant blog.`}
+                pathname={slug ? `/blogs/${slug}` : ``}
             />
             <section id='blog-details'>
                 <Link className='back' to='/blogs'>
@@ -87,6 +88,7 @@ export const query = graphql`
     query($slug: String!) {
         blog: contentfulPost(slug: { eq: $slug }) {
             id
+            slug
             title
             content {
                 raw

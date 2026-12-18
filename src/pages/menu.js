@@ -15,6 +15,7 @@ const Menu = () => {
             <SEO
                 title='Menu'
                 description='Explore our menu of fresh, seasonal dishes prepared by our chefs.'
+                pathname='/menu'
             />
             <Hero slug='page-menu' />
             <Menus />

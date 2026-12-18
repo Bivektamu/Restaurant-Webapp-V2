@@ -15,6 +15,7 @@ const Blogs = ({ data: { blogs } }) => {
             <SEO
                 title='Blogs'
                 description='Read the latest news, stories, and updates from our restaurant kitchen.'
+                pathname='/blogs'
             />
             <Hero slug='page-blogs' />
             <section id='blog'>

@@ -10,6 +10,7 @@ function contact() {
             <SEO
                 title='Contact Us'
                 description='Get in touch with us for questions, feedback, or reservation enquiries.'
+                pathname='/contact'
             />
             <Hero slug='page-contact' />
             <ContactForm />
