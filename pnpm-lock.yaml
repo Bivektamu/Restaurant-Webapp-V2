@@ -5,6 +5,9 @@ settings:
   excludeLinksFromLockfile: false
 
 dependencies:
+  '@contentful/rich-text-types':
+    specifier: ^16.8.5
+    version: 16.8.5
   dotenv:
     specifier: ^8.2.0
     version: 8.2.0

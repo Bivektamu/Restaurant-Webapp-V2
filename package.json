@@ -9,6 +9,7 @@
   "packageManager": "pnpm@8.15.9",
   "author": "Bivek Jang Gurung",
   "dependencies": {
+    "@contentful/rich-text-types": "^16.8.5",
     "dotenv": "^8.2.0",
     "gatsby": "^5.16.1",
     "gatsby-background-image": "^1.6.0",
